@@ -79,7 +79,7 @@ function applyTheme(name){const r=document.documentElement.style,K=['bg','panel'
   try{localStorage.setItem('clash_theme',name)}catch(_){}prefPut('theme',name);
   if(FLAT[name]){const P=FLAT[name];for(const k of K)r.setProperty('--'+k,P[k]);r.setProperty('color-scheme',P.scheme);return}
   if(!THEMES[name])return;const [hh,k,dl]=THEMES[name],hs=(s,l)=>`hsl(${hh} ${Math.min(100,s*k)}% ${Math.max(0,l+dl)}%)`;
-  r.setProperty('--bg',hs(24,8));r.setProperty('--panel',hs(24,12));r.setProperty('--raise',hs(23,16));r.setProperty('--line',hs(21,19));r.setProperty('--soft',hs(10,dl>0?70:64));   // bright themes get a lighter soft text so small print stays readabler.setProperty('--ink','#f3eefc');
+  r.setProperty('--bg',hs(24,8));r.setProperty('--panel',hs(24,12));r.setProperty('--raise',hs(23,16));r.setProperty('--line',hs(21,19));r.setProperty('--soft',hs(10,dl>0?70:64));;r.setProperty('--ink','#f3eefc');   // bright themes get a lighter soft text so small print stays readable
   r.setProperty('--mA',hs(40,19+dl*.6));r.setProperty('--mB',hs(30,4+dl*.3))}
 // colour choices are kept twice (their own key and inside the main settings), so losing one copy never resets them
 function prefPut(k,v){try{const o=JSON.parse(localStorage.getItem('clash_set')||'{}')||{};o[k]=v;localStorage.setItem('clash_set',JSON.stringify(o))}catch(_){}try{if(ST)ST[k]=v}catch(_){}}   // ST (the settings in memory) is set up later; before that this line does nothing
@@ -260,7 +260,9 @@ body.atstart #top{visibility:hidden}
 .hpay span:nth-child(3n+1){color:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.04em}.hpay span:nth-child(3n){color:var(--soft)}
 .hold.shut{background:color-mix(in srgb,var(--tc) 4%,var(--raise))}.hold.shut .hpay{opacity:.75}.hold button{width:100%}
 .hold b{font:400 14px Silkscreen;color:var(--tc)}
-.dpip{display:flex;gap:3px;margin:3px 0}.dpip i{width:9px;height:9px;border:1px solid var(--tc);opacity:.9}.dpip i.on{background:var(--tc)}.grpl{font-size:13.5px;color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:6px;padding:5px 8px;margin:6px 0}.mastery{margin-top:14px;border:2px solid var(--acc);border-radius:12px;padding:12px;background:color-mix(in srgb,var(--acc) 7%,var(--raise))}.mastery.locked{border-style:dashed;opacity:.85}.mstar{color:var(--acc);font-size:22px}.mprest{color:#c7a6ff;font:700 16px Inter;margin-left:6px}
+.dpip{display:flex;align-items:center;gap:3px;margin:3px 0;min-height:11px}.dpip i{width:9px;height:9px;border:1px solid var(--tc);opacity:.9}.dpip i.on{background:var(--tc)}
+/* while the quiet test battles run: one small ring that fills, with a count (same height as the squares, so nothing moves when they appear) */
+.mkB{display:flex;align-items:center;gap:5px;margin:3px 0;height:11px}.mkB i{width:11px;height:11px;border-radius:50%;border:0;opacity:1;background:conic-gradient(var(--soft) calc(var(--f)*360deg),color-mix(in srgb,var(--soft) 22%,transparent) 0);-webkit-mask:radial-gradient(circle,transparent 2.5px,#000 3px);mask:radial-gradient(circle,transparent 2.5px,#000 3px)}.grpl{font-size:13.5px;color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:6px;padding:5px 8px;margin:6px 0}.mastery{margin-top:14px;border:2px solid var(--acc);border-radius:12px;padding:12px;background:color-mix(in srgb,var(--acc) 7%,var(--raise))}.mastery.locked{border-style:dashed;opacity:.85}.mstar{color:var(--acc);font-size:22px}.mprest{color:#c7a6ff;font:700 16px Inter;margin-left:6px}
 .keepm{flex-wrap:nowrap!important;padding-top:26px!important}
 .keepm .cd{transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s,border-color .2s}
 .keepm .cd.kp{transform:translateY(-14px);border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
@@ -441,7 +443,7 @@ body.tut #quit{display:none}
  <aside id="decklist"></aside></div></section>
 <section id="cards"></section>
 <section id="shop"></section>
-<section id="start"><canvas id="stfly" aria-hidden="true"></canvas><div class="stbox"><h1 class="sttitle">Egg Card <b>Clash</b></h1><p>Collect egg cards, build a deck, and take on the strongholds.</p><button class="go" id="stNew">New game</button><button id="stPlay">Continue</button><button id="stSaves">Saves</button><button id="stLib">Library</button><button id="stSet">Settings</button><small class="stver"><span id="stVer"></span> · <button class="stlink" id="stUpd">What's new</button></small></div></section>
+<section id="start"><canvas id="stfly" aria-hidden="true"></canvas><div class="stbox"><h1 class="sttitle">Egg Card <b>Clash</b></h1><p>Collect egg cards, build a deck, and take on the strongholds.</p><button class="go" id="stNew">New game</button><button id="stPlay">Continue</button><button id="stSaves">Saves</button><button id="stLib">Library</button><button id="stSet">Settings</button><button class="stlink" id="stCode" style="margin:2px auto 0;display:block">Have a save code?</button><small class="stver"><span id="stVer"></span> · <button class="stlink" id="stUpd">What's new</button></small></div></section>
 <section id="intro"><div class="inbox" id="inbox"></div><button class="skipbtn" id="inSkip">Skip explanation</button></section>
 <section id="libview"><div class="libtop"><button id="libBack">← Menu</button><h2>Library</h2></div><div id="libbody"></div></section>
 <button class="skipbtn" id="tutSkip">Skip tutorial</button>
@@ -542,7 +544,7 @@ body.tut #quit{display:none}
  <div class="gr"><b class="gw">Rewards</b><span>Strongholds pay egg coins and move your rank. A loss pays a little only if you played cards on at least 2 of every 3 turns and the battle lasted 6 turns or more.</span></div>
  <div class="gr"><b class="gw">Unlocking</b><span>Strongholds open in order: each one opens when your best rank reaches the rank of the one before it, and stays open.</span></div>
  <div class="gr"><b class="gw">Plans</b><span>From the Foil Stronghold up, each stronghold builds a new deck every fight around a plan (like Swarm, Ramp or Burn) and names it when the battle starts.</span></div>
- <div class="gr"><b class="gw">Squares</b><span>How hard a stronghold is for your deck: 1 is easy, 3 an even fight, 5 very hard.</span></div>
+ <div class="gr"><b class="gw">Squares</b><span>How hard a stronghold is for your deck: 1 is easy, 3 an even fight, 5 very hard. When you change your deck, the game quietly plays 20 test battles against each stronghold first; a small ring fills while it does, then the squares appear. The starting decks are worked out in advance.</span></div>
  <div class="gr"><b class="gw">Rank tiers</b><span>Basic, Swapped, Foil, Holo, Poly, then the Negative tiers.</span></div>
 
 </div></details>
@@ -568,11 +570,11 @@ body.tut #quit{display:none}
  <details class="hsec"><summary>Match reviews<small>Grades, advice and the Expert</small></summary>
 <div class="gl">
  <div class="gr"><b class="gw">Matches</b><span>Keeps your last 10 battles with a review of every turn. Save up to 3 to keep them.</span></div>
- <div class="gr"><b class="gw">Grades</b><span>Each turn gets one: Scuffed (a blunder), Plain, Foil, Holo or Poly (brilliant), with advice on what would have been better. The opponent's plays get a grade too.</span></div>
- <div class="gr"><b class="gw">Beginner · Advanced · High level</b><span>Look at this turn, the next one, or the whole round.</span></div>
+ <div class="gr"><b class="gw">Grades</b><span>Each turn gets one: Scuffed (a blunder), Plain, Foil, Holo or Poly (brilliant), with advice on what would have been better. The opponent's plays get their own grade and reasons, judged only on what they could know, and their accuracy shows beside yours.</span></div>
+ <div class="gr"><b class="gw">Beginner · Advanced · High level</b><span>The Expert's verdict, explained for your level: Beginner gives the better play and one simple reason, Advanced adds how much it mattered, High level gives the full reasoning and hindsight. Lower levels grade more gently, but every level agrees on which play was best.</span></div>
  <div class="gr"><b class="gw">Expert</b><span>Plays each promising move out to the end many times, using only what you could know. Runs by itself on your 3 newest matches.</span></div>
  <div class="gr"><b class="gw">Win-chance graph</b><span>Your chance after each turn. The Hindsight line shows it with every card revealed.</span></div>
- <div class="gr"><b class="gw">Engine</b><span>Deep review: the Expert with a far bigger budget. Send a match with Deep review; it keeps up to 5.</span></div>
+ <div class="gr"><b class="gw">Engine</b><span>Deep review: the Expert with a far bigger budget. Send a match with Deep review; it keeps up to 5, and they always show the Engine's review.</span></div>
 
 </div></details>
  <details class="hsec"><summary>Settings<small>Sound, look and gameplay</small></summary>
@@ -581,12 +583,18 @@ body.tut #quit{display:none}
  <div class="gr"><b class="gw">Look</b><span>Colour scheme, Negative Mode, motion and Dark Flash.</span></div>
  <div class="gr"><b class="gw">Colour vision</b><span>In Look. Protanopia, Deuteranopia and Tritanopia modes put a colour-correction filter over the whole game so colours that look alike move apart, without changing brightness. There's also a Greyscale mode.</span></div>
  <div class="gr"><b class="gw">Gameplay</b><span>Battle speed, explaining card words, and whether buying asks first.</span></div>
- <div class="gr"><b class="gw">Game</b><span>Updates.</span></div>
+ <div class="gr"><b class="gw">Game</b><span>Updates, your online save and sharing match data.</span></div>  <div class="gr"><b class="gw">Online save</b><span>Your game is also saved online, with no account needed. Your save code (Settings → Game → My save code) brings it back on another device, or if this browser loses its saves; enter it with "Have a save code?" on the start screen. Don't share it with anyone: whoever has it can open and play your save. If two devices both played, the game asks which progress to keep.</span></div>  <div class="gr"><b class="gw">Share match data</b><span>On by default: anonymous records of your matches (cards played and who won) help make the opponents smarter. No name or personal details are sent. Turn it off in Settings → Game.</span></div>
 
 </div></details>
 </div></section>
 
 <style>
+/* the close X: pinned to the top corner of a box, so it stays in reach however far you scroll */
+.engtag{display:inline-block;font:700 14px Inter;padding:6px 12px;border-radius:10px;background:#ffd25a;color:#1a1428}
+.mopp{border-left:3px solid #ff8a7a;padding-left:8px}.macc.oacc b{color:#ff8a7a}
+.dlgx{position:sticky;top:0;float:right;z-index:6;width:38px;height:38px;min-height:0;padding:0;margin:-6px -6px 4px 10px;border-radius:10px;font:700 18px Inter;line-height:1;display:flex;align-items:center;justify-content:center}.dlgx[hidden]{display:none}
+.rp .rptop{position:sticky;top:-12px;z-index:6;background:var(--panel);padding-top:4px}
+.mdd .rptop{position:sticky;top:-12px;z-index:6;background:var(--panel);padding:8px 0;margin-top:-8px}
 dialog{background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:16px;max-width:min(760px,96vw);width:100%}
 dialog::backdrop{background:#000b}
 .vers{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.vers button[aria-pressed=true]{background:var(--acc);color:#1b1426;border-color:var(--acc)}
@@ -711,7 +719,7 @@ button,.cd,[data-h],a{touch-action:manipulation}
 .flyer{position:fixed;z-index:15;pointer-events:none;transition:transform var(--t,.45s) cubic-bezier(.25,.8,.3,1)}
 .settings label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}
 </style>
-<dialog id="dlg"><div id="dlgB"></div></dialog>
+<dialog id="dlg"><button id="dlgX" class="dlgx" aria-label="Close" title="Close" hidden>✕</button><div id="dlgB"></div></dialog>
 
 <script src="nf.js" onerror="loadFail()"></script>
 <script src="cards.js" onerror="loadFail()"></script>
@@ -1053,13 +1061,13 @@ function planValue(b,s,r0,need){const o=1-s;let v=0;
   return v+(b.p[s].energy-b.p[o].energy)*PLAN_W}
 function aiPickPlan(B,s){const opts=options(B,s),need=B.need||3,o=1-s,P=B.p[s];if(opts.length<=1)return opts[0]||[];
   // keep the 12 most promising moves (most Power), plus passing
-  const pw=x=>x.reduce((a,k)=>a+powOf(P.hand[k],B),0);let cand=opts.slice().sort((a,b)=>pw(b)-pw(a)).slice(0,12);if(!cand.some(x=>!x.length))cand.push([]);
+  const pw=x=>x.reduce((a,k)=>a+powOf(P.hand[k],B),0);let cand=opts.slice().sort((a,b)=>pw(b)-pw(a)).slice(0,B.planC||12);if(!cand.some(x=>!x.length))cand.push([]);   // planC: fewer moves to weigh (the Expert's imagined games use this to stay quick)
   // foresight: how many futures to imagine; a fractional value means sometimes one more
   const K=B.planKf?Math.floor(B.planKf)+(Math.random()<B.planKf%1?1:0):(B.planK||6);
   const worlds=[];for(let k=0;k<K;k++)worlds.push(planWorld(B,s));
   let best=cand[0],bv=-1e9;
   for(const x of cand){let top=-1e9;
-    for(const pol of ['push','light','save']){let sum=0;
+    for(const pol of B.planP||['push','light','save']){let sum=0;
       for(const w of worlds){const b=cloneB(w);let r=resolve(b,s===0?[x,greedyOpp(b,o)]:[greedyOpp(b,o),x]);
         for(let g=0;g<4&&r.roundWin===undefined&&r.over===undefined;g++){const mine=planPol(b,s,pol),theirs=greedyOpp(b,o);r=resolve(b,s===0?[mine,theirs]:[theirs,mine])}
         sum+=planValue(b,s,r,need)}
@@ -1148,12 +1156,16 @@ function greedyOpp(B,s){const opts=options(B,s);let best=[],bv=-1;for(const o of
 //   AXV: whenever the Expert review's method or its wording changes, so stored Expert reviews are redone
 //   ENV: the same for the Engine (Deep) review
 //   the judge's numbers: retrain after card or rule changes (draft-tools/judge, stale.py says when)
-const GAME_V='0.23';
+const GAME_V='0.24';
 const CHANGES=[
+ {v:'0.24',d:'Dec 28, 2026',t:'Online saves and clearer reviews',s:'Your game is saved online, with a save code to bring it to any device. Every advice level now agrees on the best play, Deep reviews always show the Engine, and long windows keep a close button in reach.',
+  a:['Online save: your game is also saved online, with no account needed. Your save code shows once when the online save is made, and any time in Settings → Game; on another device, enter it with "Have a save code?" on the start screen. If two devices both played, the game asks which progress to keep.','Shared deck tests: once 3 players have finished testing the same deck, its difficulty squares fill in right away for everyone else who uses it.','Share match data (Settings → Game, on by default): anonymous records of your matches help make the opponents smarter.','A close button (✕) in the top corner of every window that has one, and it stays in reach while you scroll.'],
+  c:['Advice levels: Beginner, Advanced and High level now use the Expert\'s verdict too, so every level agrees on which play was best. Lower levels explain it more simply and grade more gently, so accuracy only shifts a little between levels instead of jumping around.','The opponent\'s plays are graded by the Expert too (and by the Engine in Deep reviews), at every advice level, with the reason and hindsight for each one. Their accuracy shows beside yours. Your turns are reviewed first, then theirs.','Deep reviews always show the Engine\'s review, whatever level you pick for your other matches. Engine is no longer a level you can pick on other matches, where it had nothing to show.','Battle screen: each stronghold\'s difficulty squares now appear only once its quiet test battles are done (20 per stronghold). Until then a small ring fills with the count, so the squares no longer change in front of you. The starting decks are worked out in advance, so a new player sees their squares straight away.'],
+  f:['Hindsight notes no longer list "next draws" that never happened: cards that come back to your hand aren\'t draws, and when they fill your hand you draw nothing.','A Deep review that hasn\'t finished shows "Engine still working" instead of "null%".','The Expert imagined your later turns being played by a weaker player, which made some passes look Brilliant when they weren\'t. It now imagines a strong player, so grades are more accurate; a review takes about twice as long.']},
  {v:'0.23',d:'Dec 28, 2026',t:'Rules, rarity and balance rework',s:'Equalize reworked, rarity re-sorted from play, the families evened out, new starting decks, strongholds re-tuned and opened in order, and a new shop.',
   a:['Battles no longer play out instantly for new players: their Battle speed setting was being lost, so every pause in the turn was skipped.','A fresh start: this version reworks the whole game, so saves from earlier versions are reset (settings, theme, colours and sound are kept).','Shop: today\'s sub-collection packs, one per family, change every day; family and Mystery packs are always there. Each pack\'s price follows how rare its cards are. Buy 1, 10 or as many as you can afford at once, with one summary of everything you opened.','A confirm before buying packs, with a switch in Settings to turn it off.','Colour-vision modes in Settings (Protanopia, Deuteranopia, Tritanopia, Greyscale): a colour-correction filter over the whole game, card art included, that shifts colours apart without changing how bright anything is.','A sideways battle layout for phones held on their side: the board on the left, your hand and Play on the right, all on one screen. The opponent\'s name and deck and the next round\'s arena sit in the top bar there, and the main menu and welcome slides fit a sideways screen too. On the Battle screen sideways, your deck, rank and the tutorial sit side by side in one strip.','The opponent\'s plays get a grade in match reviews too, with a short note on what would have been stronger for them.','Each card\'s frame now shows its rarity colour, and a small tag says whether it is a Power card or a Healer.','The loading screen says what it is loading.'],
   c:['Equalize reworked: a card can jump up to 10% per Energy it costs (up to 100% at 10 Energy) of the opponent\'s strongest card played this turn, using that card\'s Power from the start of the turn. Equalize cards cost a wider range (four now cost 10), have about normal Power, and there is no longer a one-per-turn limit.','Copy cards and Equalize use each card\'s Power from the start of the turn, so the order you tap cards in never changes the result. Copies and Equalize animate first, both sides at once.','Rarity now means how strong a card is for its cost, measured in thousands of test battles: per family 40% Common, 30% Uncommon, 22% Rare, 6% Legendary, 2% Relic. Pack odds went down for Legendaries and Relics so each card stays about as easy to find as before.','Dragon and Void Relics got a small Power boost so every Relic is clearly above the Legendaries.','The four families are evened out: Warp and Mystic cards have a little more Power, Dragon and Void a little less. One-family decks of each family now win about the same.','New starting decks: one-family decks are Easy (simpler, a bit weaker), mixed decks are Tricky (more to think about, stronger). Opening Act is no longer offered as a starting deck.','Prebuilt decks hold at most 3 Equalize cards.','Every stronghold re-tuned for the new cards, so each one is harder than the last for the same deck.','Strongholds open in order: each one opens when your best rank reaches the rank of the one before it, and stays open.','Leaving a battle counts as a loss (it asks first). The tutorial can still be left freely.','A loss pays coins only if you played cards on at least 2 of every 3 turns and the battle lasted 6 turns or more.','Ten tied turns in a row end the round as a draw that nobody wins. From the second tie in a row a small counter shows how close it is.','Cards that come back to your hand, and all new cards, arrive at the start of your turn.','A Reroll gives back any bonus from cards drawn this turn that it sends away, and shows the bonus being lost.','Transmute happens after every other card effect.','"Last turn" card conditions mean turn 3 only.','Power never goes below 0.','Match reviews imagine the opponent exactly as it played, at Mastery with its full foresight and its Engine moves from level 40. Reviews of high Mastery matches take longer.','Matchup dots show difficulty from 1 (easy) to 5 (very hard) for your deck, and working them out no longer makes the game stutter.','Energy and Power numbers match in weight.','Shop redesigned: every pack and add-on (the Upgrade Pack and single ones too) has the same three buttons, Buy 1, Buy 10 and Max, each showing its total price, pack odds fold away, add-ons (the Upgrade Pack and single ones) have their own section, and today\'s cards sit in a panel per family with every row even. On phones the menu is one row you can swipe. Stronghold tiles keep their rewards and Fight button at the bottom, lined up across the row. The egg coin has an outline so it shows on yellow buttons. Rarity is now a pixel egg in the card\'s top corner, with its own mark per rarity (plain, band, zigzag, sparkles, or a gem in the family colour), so it shows on every card size, even in your hand, and never covers the numbers. The full rarity word is under the card name, on its own line with Power or Healer; family and group are on the line below. The full-art star is gone. Card pictures are centred in their frame.','Light theme: clearer gold text and buttons, readable healing numbers and graph line.','Fonts are part of the game now, so they load with it and work offline.','Changing screens always starts the new screen at the top.','How to play is rewritten: every section is a list of terms, one per line with a short sentence each, and it says "the opponent" instead of "they". It starts with the basics in five lines and an example card with what each part means (tap it to swap between a Power card and a Healer, or show it in its arena), then short sections you can open and close. The example only uses cards from your Library; if you have no Healer yet it shows the Dragon Healing Potion, which then joins your Library and keeps showing alongside any healers you get later. Every Power card in your Library can show, not just a few.','Only full-art cards can be above Uncommon now. The 26 regular cards that were Rare or Legendary are Uncommon, each weakened until it tests no stronger than its family\'s weakest Rare (mostly Warp: Gem Glow, Candy Jar, Bright Gem and others; Speck and Sparklet now cost 2 Energy instead of 1). Their places went to the full arts that tested strongest just below: 26 move up to Rare, and North Star (Warp) and Candle Choir (Mystic) move up to Legendary. The 40/30/22/6/2 rarity split per family is unchanged.','Seven starting decks got a new mix of Common, Uncommon and Rare cards (Quick Hex, Glass Cannon, Firestorm, Speedrun, Guardian Circle, Spellbook, Hex) so they stay in their usual difficulty after the rarity change.','Settings reorganised into four tabs: Sound (effects, music, music styles, skip track), Look (colour scheme, colour vision, Negative Mode, motion, Dark Flash), Gameplay (battle speed, explain card words, ask before buying) and Game (updates). It opens on the tab you used last, and switching tabs never moves the window.','How to play: the Abilities section now explains every tag and card word: when each tag happens, the "only if" conditions, how long effects last, and Burn, Lock, Drain, cost changes, Steal, Equalize, Copy, Grows, Comes back, Can\'t lose Power, random amounts and spare Energy.','New: card words explained. Select a card in battle and a box says what each of its tags means (PLAY, TURN 1, IN ARENA, WITH DRAGON…) and explains harder words like Burn, Lock, Equalize, Copy and leftover healing. It sits in the sidebar on a computer, under your hand on a phone, and over the left panel on a sideways phone, so your hand never moves. The same box is in the pop-up when you open a card. ✕ hides it for that card; Settings > Explain card words turns it off.','The Mastery opponent\'s judge was retrained on 90,000 battles under the new rules (it predicted results much worse after all the card changes).','How to play explains all of the above.'],
-  f:['Some full-art cards showed an empty pink bar instead of their name.','Deck strength estimate re-fitted on 150,000 battles under the current card rules. Given two decks that aren\'t close, it now picks the stronger one about 96% of the time (it was about 70%). Mastery uses it to build decks that match yours, and the matchup squares on the Decks screen use it for their first guess. Stronghold decks are unchanged.','Decks screen: the matchup squares\' first guess (shown before the quiet test battles finish) now allows for how each stronghold rank plays. In tests it was off by about 6 points on average, down from about 9, and showed the right number of squares 53 times out of 63 instead of 43.','Mastery: a new Replay a level button lets you play any level you have already beaten, in any prestige (for example level 10 while you are at prestige 1 level 20). Replays pay a fifth of the usual coins and never change your level, record or milestones.','Mastery: when its test games say the deck it built is close to even, it now plays a fresh set of games to make sure, and it gets up to 6 tries instead of 3. Very strong decks (like a stack of Equalize cards) no longer get an opponent deck they beat 80-96% of the time.','A normal heal number now sits on a darker green, so it is easy to tell apart from a boosted Warp heal (the lighter green with the arrow).','Deep reviews: the progress label now shows the Expert counting up first, then the Engine (before, it could sit on 0 for over a minute and look stuck), and a match kept in more than one list shares its Expert review instead of working it out twice.','Shorter pauses after each turn: the turn reviews copy the battle about 3x faster and grade your play and the opponent\'s in two steps (the longest pause is about 40% shorter; the grades are exactly the same as before).','Match replay: the title has its own line instead of being squeezed beside the buttons; on touch screens the turn squares are big enough to tap; and on a phone held sideways Previous/Next stay pinned to the bottom (before, they were below the edge of the window).','Colour scheme, colour vision and Negative Mode are now saved twice (their own place and with your other settings), so they always come back after a reload, and Settings shows them as selected.','A boosted heal number had a coloured outline line running between it and the Energy number.','How to play: swapping the example card made the page below it jump by a line; it stays put now.','The art credit no longer says "the The".','The game no longer mentions the old project name in its page description.']},
+  f:['Some full-art cards showed an empty pink bar instead of their name.','Deck strength estimate re-fitted on 150,000 battles under the current card rules. Given two decks that aren\'t close, it now picks the stronger one about 96% of the time (it was about 70%). Mastery uses it to build decks that match yours, and the matchup squares on the Battle screen use it for their first guess. Stronghold decks are unchanged.','Battle screen: the matchup squares\' first guess (shown before the quiet test battles finish) now allows for how each stronghold rank plays. In tests it was off by about 6 points on average, down from about 9, and showed the right number of squares 53 times out of 63 instead of 43.','Mastery: a new Replay a level button lets you play any level you have already beaten, in any prestige (for example level 10 while you are at prestige 1 level 20). Replays pay a fifth of the usual coins and never change your level, record or milestones.','Mastery: when its test games say the deck it built is close to even, it now plays a fresh set of games to make sure, and it gets up to 6 tries instead of 3. Very strong decks (like a stack of Equalize cards) no longer get an opponent deck they beat 80-96% of the time.','A normal heal number now sits on a darker green, so it is easy to tell apart from a boosted Warp heal (the lighter green with the arrow).','Deep reviews: the progress label now shows the Expert counting up first, then the Engine (before, it could sit on 0 for over a minute and look stuck), and a match kept in more than one list shares its Expert review instead of working it out twice.','Shorter pauses after each turn: the turn reviews copy the battle about 3x faster and grade your play and the opponent\'s in two steps (the longest pause is about 40% shorter; the grades are exactly the same as before).','Match replay: the title has its own line instead of being squeezed beside the buttons; on touch screens the turn squares are big enough to tap; and on a phone held sideways Previous/Next stay pinned to the bottom (before, they were below the edge of the window).','Colour scheme, colour vision and Negative Mode are now saved twice (their own place and with your other settings), so they always come back after a reload, and Settings shows them as selected.','A boosted heal number had a coloured outline line running between it and the Energy number.','How to play: swapping the example card made the page below it jump by a line; it stays put now.','The art credit no longer says "the The".','The game no longer mentions the old project name in its page description.']},
  {v:'0.22',d:'Dec 25, 2026',t:'Safer saves, speed and fairness',s:'Saves are much harder to lose, the game is faster and lighter, and many small fixes.',
   a:['Shop packs whose cards don\u2019t cover every rarity now show their own real odds per card and their chance of a Relic.','A misspelled card condition no longer counts as met (it never fires, and the console names it).','Expert advice could quote a win chance above 100%; it now stays at 99% at most.','When the Expert\u2019s Hindsight note names a different play than its advice, it now says why both can be right.','How to play explains the Expert before the Engine that builds on it.','The win-chance graph\u2019s note sits beside its title.','Saves has Export backup and Import backup: all 3 saves and your settings as one block of text you can keep, in case the browser wipes the game\u2019s saved data.','Saving: if the browser refuses to save (storage full, blocked or private mode), a warning now stays on screen until saving works again, instead of progress being lost silently.',
    'Saving: a damaged save is restored from its backup copy, with a note, instead of silently starting a new game and then overwriting the backup.',
@@ -1303,6 +1315,12 @@ function markSeen(){try{localStorage.setItem('clash_seenV',GAME_V)}catch(_){}ref
 function refreshUpd(){const b=$('stUpd');if(b)b.classList.toggle('isnew',seenV()!==GAME_V)}
 // any Close button in the shared dialog closes it, whatever opened it
 document.addEventListener('click',e=>{const c=e.target.closest('#dlg [data-close]');if(c)$('dlg').close()});
+// the X shows on every box that has a way out (Close, Back, Cancel…), and does exactly what that button does.
+// Boxes that ask you to choose (yes/no, which save to keep) don't get one: you should read those before leaving.
+{const X=$('dlgX'),B0=$('dlgB'),exits=()=>[...B0.querySelectorAll('[data-close],[data-back="1"],#updBack')].filter(b=>!b.disabled&&!b.closest('[hidden]'));
+  const sync=()=>{X.hidden=!exits().length||!!B0.querySelector('[data-y],[data-pick]')};
+  new MutationObserver(sync).observe(B0,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','hidden']});
+  X.onclick=()=>{const L=exits(),b=L.find(b=>/^(Close|Back|Cancel|Done|Not now|Got it)\b/i.test(b.textContent.trim()))||L[L.length-1];if(b)b.click();else $('dlg').close()}}
 function updatesDlg(back){$('dlgB').onclick=null;const L=k=>({a:'Added',c:'Changed',f:'Fixed',r:'Removed'}[k]);
   $('dlgB').innerHTML=`<h2 style="font-size:20px">Updates</h2><p class="msub">Every change to Egg Card Clash, newest first. Open an update to see the details.</p>
    <div class="upds">${CHANGES.map((u,i)=>`<details class="upd" ${i===0&&seenV()!==GAME_V?'open':''}><summary><span class="uv">v${u.v}</span><span class="ut"><b>${esc(u.t)}</b><small>${esc(u.s)}</small></span><span class="ud">${u.d}</span></summary>
@@ -1328,8 +1346,8 @@ function oppScenarios(B,n=16){const out=[],R=rngOf(((B.rs||0)^(B.round*7919+B.tu
     for(let a=pool.length-1;a>0;a--){const z=Math.floor(R()*(a+1));[pool[a],pool[z]]=[pool[z],pool[a]]}P.hand=[...keep,...pool.splice(0,5-keep.length)];P.deck=pool;out.push({b,pick:greedyOpp(b,1)})}return out}
 // the three ways to read a match. Beginner: win the turn and the round in front of you. Advanced: this turn plus what it leaves you for the next.
 // High level: the whole round played out, and what you carry into the next one, so giving up a round to set up the next can be the right call.
-const RMODES=[['b','Beginner'],['a','Advanced'],['h','High level'],['x','Expert'],['e','Engine']];
-let RMODE=(()=>{try{return localStorage.getItem('clash_rmode')||'a'}catch(_){return 'a'}})();
+const RMODES=[['b','Beginner'],['a','Advanced'],['h','High level'],['x','Expert']];
+let RMODE=(()=>{try{const v=localStorage.getItem('clash_rmode')||'a';return v==='e'?'x':v}catch(_){return 'a'}})();   // Engine used to be a level here; it now only shows on Deep reviews
 const setRMode=m=>{RMODE=m;try{localStorage.setItem('clash_rmode',m)}catch(_){}};
 function evalSimple(B,o,opp){const b=cloneB(B),need=B.need||3,r=resolve(b,[o,opp]);let v=(r.after[0]-B.score[0])-(r.after[1]-B.score[1]);
   const stake=(B.wins[0]>=need-1||B.wins[1]>=need-1)?320:200;if(r.roundWin===0)v+=stake;else if(r.roundWin===1)v-=stake;if(r.over===0)v+=1000;else if(r.over===1)v-=1000;return {v,tp:r.tp,rw:r.roundWin}}
@@ -1422,8 +1440,35 @@ function oppReview(B,theirs,mine){try{const m=mirrorB(B),r=reviewTurn(m,theirs,m
   const tip=a.g<3&&a.bo?[`A stronger play for them: ${nm(a.bo)}.`,...tips.slice(1).map(theyText)]:tips.map(theyText);
   return {g:a.g,gap:a.gap,tip,bo:a.bo}}catch(e){console.warn(e);return null}}
 // one turn's review in the chosen mode (older matches only have the Advanced one)
-const mergeRV=x=>({...x,g:undefined,tip:undefined,bo:undefined,win:undefined,...(RMODE==='x'||RMODE==='e'?{hs:undefined,hbo:undefined}:{}),...(RV(x,RMODE)||{})});
-const RV=(x,mode)=>mode==='e'?(x.ey&&!x.ey.na&&x.ey.v===ENV?x.ey:null):mode==='x'?(x.ex&&!x.ex.na&&x.ex.v===AXV?x.ex:null):x.rv&&x.rv[mode]?x.rv[mode]:x.g!==undefined?{g:x.g,gap:x.gap,tip:x.tip,bo:x.bo,win:x.win}:null;
+const mergeRV=x=>({...x,g:undefined,tip:undefined,bo:undefined,win:undefined,hs:undefined,hbo:undefined,cc:undefined,...(RV(x,RMODE)||{}),ov:RVo(x,RMODE)});
+const RV=(x,mode)=>mode==='e'?(x.ey&&!x.ey.na&&x.ey.v===ENV?x.ey:null):x.ex&&!x.ex.na&&x.ex.v===AXV?lvView(x.ex,mode):null;
+// Every advice level reads the same verdict (the Expert's), so they never disagree about which play was best.
+// The levels differ in how much they explain and how gently they grade: a lower level needs a bigger miss before it marks a turn down.
+const LVK={b:2,a:1.5,h:1.25,x:1};
+const RVo=(x,mode)=>{const e=mode==='e'?(x.oey&&!x.oey.na&&x.oey.v===ENV?x.oey:null):x.oex&&!x.oex.na&&x.oex.v===AXV?x.oex:null;if(!e)return null;
+  const v=lvView(e,mode==='e'?'x':mode);return {...v,tip:(Array.isArray(v.tip)?v.tip:[v.tip]).filter(Boolean).map(t=>noOdds(theyText(t))),hs:v.hs?noOdds(theyText(v.hs)):v.hs}};
+// their review leaves out their overall chance to win: it imagines them playing well against a typical you, so it wouldn't add up
+// with the chance shown for you. How much better a move was (the difference) still shows.
+const noOdds=t=>t.replace(/ \(about \d+% to win the match from there\)/,'').replace(/: if they play well from there, it wins the match about \d+% of the time\./,'.').replace(/ Theirs wins the match about \d+% of the time if they play well from there\./,'').replace(/ \(\d+% against \d+%\)/g,'').replace(/: about \d+% to win against \d+%\./,'.');
+function lvView(e,mode){if(mode==='x'||!e.s)return e;const k=LVK[mode]||1,gp=e.gap/k,gr=x=>x>12?0:x>6?1:x>2.5?2:3;
+  const g=e.g===4?4:Math.max(e.g,gr(gp));
+  return {g,gap:gp,tip:lvTips(e,mode,g),bo:e.bo,win:null,cc:false,hs:mode==='h'?e.hs:undefined,hbo:mode==='h'?e.hbo:undefined}}
+function lvTips(e,mode,g){const s=e.s,t=[];
+  if(mode==='b'){
+    if(g===4)t.push(`Great find! The obvious play (${s.ob}) was weaker here.`);
+    else if(!s.bn)t.push(s.sv?'Good play. Giving up this round cheaply sets up a stronger next round.':'Good play.');
+    else{t.push(`${g>=3?'Fine, but even better':'Try'}: ${s.bn}.`);
+      t.push({save:'Sometimes it pays to give up a round cheaply and be stronger in the next one.',round:'It wins this round more often.',keep:'It saves Energy for later turns.',spend:'Using more of your Energy now was better.'}[s.why]||'It gives a better chance to win the match.')}
+    if(s.rr)t.push('Tip: rerolling (or keeping different cards when you rerolled) would have helped here.');
+    return t}
+  if(mode==='a'){
+    if(g===4)t.push(`Brilliant: the obvious play (${s.ob}) wins less often from here.`);
+    else if(!s.bn)t.push(`One of the best plays here (about ${s.my}% to win the match from there).`);
+    else{t.push(`Better: ${s.bn}. It wins the match about ${s.gp}% more often.`);
+      const w={save:'The plan: give up the rest of this round cheaply and carry your Energy and cards into the next one.',round:`It also wins this round more often (about ${s.rw[0]}% against ${s.rw[1]}%).`,keep:`It keeps ⚡${s.de} more for later turns.`,spend:`Spending that ⚡${s.de} now was worth more.`}[s.why];if(w)t.push(w)}
+    if(s.rrT&&s.rr)t.push(s.rrT);else if(s.rrOk)t.push('Reroll: good call.');
+    return t}
+  return e.tip}
 // why a match went the way it did: skill, the decks, the draws, the arenas
 function matchVerdict(m,mode=RMODE){const md=mode==='x'||mode==='e'?'h':mode;const T=m.turns.filter(x=>RV(x,mode)&&x.mb!==undefined);if(!T.length||!m.dk)return null;
   const acc=accOf(m,mode),big=T.filter(x=>RV(x,mode).g===0).length;
@@ -1487,7 +1532,7 @@ function evJudge(B,s){if(B.wins[s]>=(B.need||3))return 1;if(B.wins[1-s]>=(B.need
 // your hand, the cards you have already seen (they keep their place in your deck), the enemy cards you have seen played, and cards a
 // stronghold deck like theirs carries for the rest. A move's win chance is how often it goes on to win the match. Every random choice
 // is seeded from the match, so every device works through the same games and gets the same answer.
-const AXV=12,ENV=2,AX_HV=20,AX_F=64,AX_HS=40,AX_CAND=4,AX_J=24;
+const AXV=14,ENV=3,AX_HV=20,AX_F=64,AX_HS=40,AX_CAND=4,AX_J=24;
 let AXR=null;const MR0=Math.random;const axRandom=()=>AXR?AXR():MR0();
 // one world you can't rule out: your unseen cards in some order, their unseen cards guessed
 function axWorld(S,ownSeen,oppSeen,imag){const b=cloneB(S),P=b.p[0],Q=b.p[1];
@@ -1497,9 +1542,14 @@ function axWorld(S,ownSeen,oppSeen,imag){const b=cloneB(S),P=b.p[0],Q=b.p[1];
 function axSeries(a,b,need,q){const x=need-a,y=need-b;if(x<=0)return 1;if(y<=0)return 0;let p=0,c=1;for(let k=0;k<y;k++){if(k)c=c*(x-1+k)/k;p+=c*Math.pow(q,x)*Math.pow(1-q,k)}return p}
 // play on to the end of the match. Plans for your later turns: 'bal' plays like a strong player;
 // 'save' gives up the rest of this round cheaply (no cards) and plays normally from the next round
+const AX_PP=['push','save'];
 function* axFinish(b,plan,od,ol,r0,ends){let n=0,r={},rw,nx;while(n++<80){yield;
     aiReroll(b,1);const save=plan==='save'&&b.round===r0;if(!save)aiReroll(b,0);
-    b.diff=2;b.loose=undefined;const mine=save?[]:aiPick(b,0);b.diff=od;b.loose=ol;const th=aiPick(b,1);
+    // "if you play well from there": your later turns are played by the strong planning player. With the weaker difficulty-2 player
+    // (used before 0.24) the grades leaned on its mistakes: on 27 test turns it agreed with strong play on pass-or-play only 11 times.
+    // It weighs its 5 strongest moves (plus passing) with two plans, which matched the full strong player within the test's noise at 40% of the time
+    const oK=b.planK,oKf=b.planKf;b.diff=3;b.loose=undefined;b.planK=1;b.planKf=undefined;b.planC=5;b.planP=AX_PP;const mine=save?[]:aiPick(b,0);
+    b.diff=od;b.loose=ol;b.planK=oK;b.planKf=oKf;b.planC=undefined;b.planP=undefined;const th=aiPick(b,1);
     r=resolve(b,[mine,th]);if(r.roundWin!==undefined){ends++;if(rw===undefined&&b.round-1===r0)rw=r.roundWin;else nx=r.roundWin}if(r.over!==undefined)break}
   return {over:r.over,wins:b.wins.slice(),need:b.need||3,rw,nx}}
 function* axRoll(b,first,plan,od,ol){const r0=b.round,r=resolve(b,first);if(r.over!==undefined)return {over:r.over,wins:b.wins.slice(),need:b.need||3,rw:r.roundWin};
@@ -1528,7 +1578,12 @@ function axFit(m,c,i,b){if(i<1||AX_EPS>=1)return 1;const T=m.turns[i-1],P0=c.S[i
   const pb=c.tune(cloneB(P0));pb.p[1].hand=[...H.slice(0,Math.max(0,H.length-n)),...pl];pb.p[1].deck=b.p[1].deck.slice();pb.diff=c.od;pb.loose=c.ol;
   const pick=aiPick(pb,1).map(k=>pb.p[1].hand[k].id).sort().join(),act=pl.map(x=>x.id).sort().join();return pick===act?1:AX_EPS}
 const axSeed=(c,i,a,b,d)=>(c.seed^Math.imul(i+1,2654435761)^Math.imul(a+1,40503)^Math.imul(b+1,97)^Math.imul(d+7,1013904223))>>>0;
+// the cards you really drew after this turn: what's new in your hand at the start of the next turn and came from your deck.
+// Cards that come back to your hand aren't draws, and when they fill your hand you draw nothing. After the last turn there's nothing to draw.
+function hsDraws(c,i,S,mine){const nx=c.pre&&c.pre[i+1];if(!nx)return [];const P=S.p[0],deckU=new Set(P.deck.map(x=>x.uid)),had=new Set(P.hand.map(x=>x.uid));
+  return nx.p[0].hand.filter(x=>deckU.has(x.uid)&&!had.has(x.uid))}
 // one turn, worked through a game at a time (it yields so the game stays smooth)
+const ha0=(hc,mk)=>hc.findIndex(x=>x.slice().sort((a,b)=>a-b).join()===mk)+1;
 function* axTurn(m,i,c){const bud=c.bud||{},AX_W=bud.W||AXB.W,AX_F0=bud.F0||AXB.F0,AX_FMAX=bud.FMAX||AXB.FMAX,AX_CN=bud.CN||AXB.CN;if(!c.imag){const L=[];const prev=AXR;AXR=rngOf(c.seed^0x5bd1e995);for(const _ of axImag(m,L)){const r=AXR;yield;AXR=r}AXR=prev;c.imag=L}if(!c.pim)c.pim=typicalDeck(m.mast?8:(m.hold??5),c.seed%2147483647).map(x=>x.id);const S=c.S[i],P=S.p[0],opts=options(S,0),key=o=>o.slice().sort((a,b)=>a-b).join(),mine=m.turns[i].pko,mk=key(mine),need=S.need||3;
   const later=S.wins[0]<need-1&&S.wins[1]<need-1,own=new Set(P.sn||[]),NW=AX_W+AX_F;
   const W=[],mkW=function*(n){while(W.length<n){const w=W.length;AXR=rngOf(axSeed(c,i,0,w,1));const b=c.tune(axWorld(S,own,c.opp[i],c.imag));b.diff=c.od;b.loose=c.ol;const wt=axFit(m,c,i,b);b.engP=c.ep;const op=aiPick(b,1);b.engP=undefined;W.push({b,op,rs:axSeed(c,i,0,w,2),wt});yield}};yield* mkW(AX_W);
@@ -1586,7 +1641,7 @@ function* axTurn(m,i,c){const bud=c.bud||{},AX_W=bud.W||AXB.W,AX_F0=bud.F0||AXB.
     AXR=rngOf(axSeed(c,i,6,0,1));{const cl=cloneB(Pre);if(aiReroll(cl,0))addO(cl.aiKeep||[])}
     const act=T0.rr?(T0.rrK||[]):null;addO(act);
     const own0=new Set(PP.sn||[]),RW=[],need=function*(n){while(RW.length<n){const w=RW.length;AXR=rngOf(axSeed(c,i,5,w,1));const b=c.tune(axWorld(Pre,own0,c.opp[i],c.imag));b.diff=c.od;b.loose=c.ol;aiReroll(b,1);b.engP=c.ep;const op=aiPick(b,1);b.engP=undefined;RW.push({b,op,rs:axSeed(c,i,5,w,2)});yield}};
-    function* one(w,o){const sd=RW[w].rs;AXR=rngOf(sd);const b=cloneB(RW[w].b);return yield* axSteps((function*(){if(o)reroll(b,0,o);b.diff=2;b.loose=undefined;const mine=aiPick(b,0);return yield* axRoll(b,[mine,RW[w].op],'bal',c.od,c.ol)})(),rngOf(sd^0x85ebca6b))}
+    function* one(w,o){const sd=RW[w].rs;AXR=rngOf(sd);const b=cloneB(RW[w].b);return yield* axSteps((function*(){if(o)reroll(b,0,o);const oK=b.planK,oKf=b.planKf;b.diff=3;b.loose=undefined;b.planK=1;b.planKf=undefined;b.planC=5;b.planP=AX_PP;const mine=aiPick(b,0);b.diff=c.od;b.loose=c.ol;b.planK=oK;b.planKf=oKf;b.planC=undefined;b.planP=undefined;return yield* axRoll(b,[mine,RW[w].op],'bal',c.od,c.ol)})(),rngOf(sd^0x85ebca6b))}
     const RES=RO.map(()=>[]),run=function*(n){yield* need(n);for(let j=0;j<RO.length;j++)while(RES[j].length<n){RES[j].push(axVal(yield* one(RES[j].length,RO[j]),.5));yield}};
     const avg=(L,a,b)=>{const s=L.slice(a,b);return s.reduce((x,y)=>x+y,0)/Math.max(1,s.length)},ai0=RO.findIndex(o=>kk(o)===kk(act));
     yield* run(16);let go=!!T0.rr;if(!go){const base=avg(RES[ai0],0,16);go=RES.some((L,j)=>j!==ai0&&avg(L,0,16)-base>=.05)}
@@ -1608,10 +1663,10 @@ function* axTurn(m,i,c){const bud=c.bud||{},AX_W=bud.W||AXB.W,AX_F0=bud.F0||AXB.
       else if(T0.rr)rrTip='Reroll: good call.'}
     else if(T0.rr)rrTip='Reroll: good call.'}
   // hindsight: with every card revealed, from where the turn actually left you (players vary a little from game to game)
-  let hs;if(i+1<c.S.length){const L=[];for(let w=0;w<AX_HS;w++){const sd=axSeed(c,i,9,w,3);AXR=rngOf(sd);const b=c.tune(cloneB(c.S[i+1]));b.jit=AX_J;L.push(yield* axSteps(axFinish(b,'bal',c.od,c.ol,-9,0),rngOf(sd^0x9e3779b9)))}const qh=axQ(L);hs=L.reduce((a,x)=>a+axVal(x,qh),0)/L.length}else hs=m.won?1:0;
+  let hs;if(globalThis.AXFAST)hs=.5;else if(i+1<c.S.length){const L=[];for(let w=0;w<AX_HS;w++){const sd=axSeed(c,i,9,w,3);AXR=rngOf(sd);const b=c.tune(cloneB(c.S[i+1]));b.jit=AX_J;L.push(yield* axSteps(axFinish(b,'bal',c.od,c.ol,-9,0),rngOf(sd^0x9e3779b9)))}const qh=axQ(L);hs=L.reduce((a,x)=>a+axVal(x,qh),0)/L.length}else hs=m.won?1:0;
   // whole-match hindsight: every card revealed (their hand and both decks' order), each candidate played out to the end
   const opT=m.turns[i].op,hc=cand.slice();{const pr=opts.map(o=>({o,v:evalOpt(S,o,opT).v})).sort((a,b)=>b.v-a.v);for(const x of pr.slice(0,3))if(!hc.some(y=>key(y)===key(x.o)))hc.push(x.o)}
-  const hv=[];for(let j=0;j<hc.length;j++){const jc=cand.findIndex(x=>key(x)===key(hc[j])),pl=jc>=0?val[jc].pl:'bal';let s=0;
+  const hv=[];if(globalThis.AXFAST)hc.length=Math.max(1,ha0(hc,mk));for(let j=0;j<hc.length;j++){const jc=cand.findIndex(x=>key(x)===key(hc[j])),pl=jc>=0?val[jc].pl:'bal';let s=0;
     for(let w=0;w<AX_HV;w++){const sd=axSeed(c,i,11,w,4);AXR=rngOf(sd);const b=c.tune(cloneB(S));b.jit=AX_J;s+=axVal(yield* axSteps(axRoll(b,[hc[j],opT],pl,c.od,c.ol),rngOf(sd^0x27d4eb2f)),.5)}hv.push(s/AX_HV)}
   const ha=hc.findIndex(x=>key(x)===mk);let hb=ha;hv.forEach((v,j)=>{if(v>hv[hb]+1e-9)hb=j});const hGap=(hv[hb]-hv[ha])*100;
   // grade from the whole turn's cost; if the uncertainty crosses a grade line, show the kinder grade and mark it a close call
@@ -1628,18 +1683,24 @@ function* axTurn(m,i,c){const bud=c.bud||{},AX_W=bud.W||AXB.W,AX_F0=bud.F0||AXB.
     else if(cost(cand[bi])-cost(mine)>=4)tip.push(`Holding back didn't pay off here: spending that ⚡${cost(cand[bi])-cost(mine)} now was worth more.`)}
   if(rrTip){if(rrGap>gap)tip.unshift(rrTip);else tip.push(rrTip)}
   // the hindsight note says what was hidden, so you can tell luck from something you could have read
-  let hsT;const Q=S.p[1],ownD=S.p[0].deck,hidden=Q.hand.filter(x=>!c.opp[i].has(x.uid)).sort((a,b)=>powOf(b,S)-powOf(a,S)).slice(0,2).map(x=>C(x).name),draws=ownD.slice(0,Math.min(2,mine.length)).map(x=>C(x).name);
+  let hsT;const Q=S.p[1],ownD=S.p[0].deck,hidden=Q.hand.filter(x=>!c.opp[i].has(x.uid)).sort((a,b)=>powOf(b,S)-powOf(a,S)).slice(0,2).map(x=>C(x).name),draws=hsDraws(c,i,S,mine).slice(0,2).map(x=>C(x).name);
   if(hb!==ha&&hGap>=5){const why=[];if(hidden.length)why.push(`they were holding ${hidden.join(' and ')}`);if(draws.length)why.push(`your next ${draws.length>1?'draws were':'draw was'} ${draws.join(' and ')}`);
     hsT=`With every card revealed, ${nm(hc[hb])} would have done better: about ${pct(hv[hb])}% to win against ${pct(hv[ha])}%. Hidden at the time: ${why.join('; ')}.`;
     // when hindsight picks a different play than the advice, say why both can be right
     const ks=o=>o.slice().sort((x,y)=>x-y).join(',');if(gap>2.5&&ks(hc[hb])!==ks(cand[bi]))hsT+=` That differs from the advice above, which is the better bet with only what you could see.`;else if(gap<=2.5)hsT+=` With what you could see, your play was still a sound choice.`}
   else hsT=hb===ha?(gap<=2.5?'With every card revealed, this was still the best play.':'With every card revealed, your play turns out to have been the best one.'):'Even knowing every card, no play would have done clearly better.'
-  return {ex:{v:AXV,g,gap:Math.round(tg),tip,bo:bi!==ai&&gap>1?cand[bi].slice().sort((a,b)=>a-b):null,win:null,rg:Math.round(rrGap),cc,gh:cc?gH:undefined,hs:hsT,hbo:hb!==ha&&hGap>=5?hc[hb].slice().sort((a,b)=>a-b):null},wx:[pct(myW),pct(hs)]}}
-const axDone=x=>x.ex&&x.ex.v===AXV;
+  const why=gap<=2.5?null:best.pl==='save'&&cur.pl!=='save'?'save':best.rw-cur.rw>=.15?'round':cost(mine)-cost(cand[bi])>=4?'keep':cost(cand[bi])-cost(mine)>=4?'spend':null;
+  const sf={bn:gap>2.5?nm(cand[bi]):null,gp:Math.max(1,Math.round(Math.min(gap,99-pct(myW)))),my:pct(myW),bw:gap>2.5?Math.min(99,pct(myW+gap/100)):pct(myW),why,rw:[pct(best.rw),pct(cur.rw)],de:Math.abs(cost(mine)-cost(cand[bi])),sv:cur.pl==='save',ob:g===4?nm(greedy):null,rr:rrGap>2.5?Math.round(rrGap):0,rrT:rrTip||null,rrOk:!!(T0.rr&&rrGap<=2.5)};
+  const dbg=globalThis.AXDUMP?{n:opts.length,ai,bi,gi,gap,gGap,rrGap,seP,seG,myW,en:P.energy,turn:S.turn,round:S.round,wins:S.wins.slice(),need,sc:S.score.slice(),ar:S.arena,
+    c:cand.map((o,j)=>{const L=R[j][val[j].pl]||R[j].bal||[];return {o,pass:!o.length,cost:cost(o),pow:pw(o),arc:o.filter(k=>C(P.hand[k]).album===S.arena).length,win:val[j].win,rw:val[j].rw,pl:val[j].pl,mg:L.length?L.reduce((a,x)=>a+(x.wins[0]-x.wins[1]),0)/L.length:0}})}:undefined;
+  return {ex:{v:AXV,g,gap:Math.round(tg),s:sf,dbg,tip,bo:bi!==ai&&gap>1?cand[bi].slice().sort((a,b)=>a-b):null,win:null,rg:Math.round(rrGap),cc,gh:cc?gH:undefined,hs:hsT,hbo:hb!==ha&&hGap>=5?hc[hb].slice().sort((a,b)=>a-b):null},wx:[pct(myW),pct(hs)]}}
+// every turn is reviewed twice: your play (ex) and the opponent's (oex), each judged only on what that side could know
+const xDone0=x=>x.ex&&x.ex.v===AXV,xDone1=x=>x.oex&&x.oex.v===AXV,eDone0=x=>x.ey&&x.ey.v===ENV,eDone1=x=>x.oey&&x.oey.v===ENV;
+const axDone=x=>xDone0(x)&&xDone1(x);
 const axCan=m=>!!(m&&m.init&&m.init.ev===ENGINE_V&&m.turns&&m.turns.length&&!m.turns.some(t=>!t.pko||!t.op));
 const axLeft=m=>axCan(m)?m.turns.filter(x=>!axDone(x)).length:0;
 // the Engine (Deep review) keeps its own results, only on matches sent to Deep review
-const enDone=x=>x.ey&&x.ey.v===ENV,enLeft=m=>m&&m.deep&&axCan(m)?m.turns.filter(x=>!enDone(x)).length:0;
+const enDone=x=>eDone0(x)&&eDone1(x),enLeft=m=>m&&m.deep&&axCan(m)?m.turns.filter(x=>!enDone(x)).length:0;
 const axAll=()=>[...HIST.recent,...HIST.saved,...(HIST.deep||[])];
 // for tests: analyse whole turns right away
 function axTurnNow(m,i,c=axCtx(m)){const prev=Math.random;Math.random=axRandom;try{const g=axTurn(m,i,c);let r;while(!(r=g.next()).done);return r.value}finally{Math.random=prev;AXR=null}}
@@ -1655,18 +1716,31 @@ function axNextJob(){const all=axAll(),W0=AX.want;
   const x0=HIST.recent.slice(0,3).find(m=>axLeft(m));if(x0)return {m:x0,kind:'x'};
   const d=(HIST.deep||[]).find(m=>enLeft(m));if(d)return {m:d,kind:'e'};
   const x=[...HIST.saved,...(HIST.deep||[])].find(m=>axLeft(m));return x?{m:x,kind:'x'}:null}
-function axPickTurn(j){const n=j.m.turns.length,k0=AX.want&&AX.want.m===j.m?Math.max(0,AX.want.k):0,done=j.kind==='e'?enDone:axDone;for(let d=0;d<n;d++){const i=(k0+d)%n;if(!done(j.m.turns[i]))return i}return -1}
+function axPickTurn(j){const n=j.m.turns.length,k0=AX.want&&AX.want.m===j.m?Math.max(0,AX.want.k):0,d0=j.kind==='e'?eDone0:xDone0,d1=j.kind==='e'?eDone1:xDone1;
+  // your turns first (the turn you're looking at goes first), then theirs
+  for(let d=0;d<n;d++){const i=(k0+d)%n;if(!d0(j.m.turns[i])){j.side=0;return i}}for(let d=0;d<n;d++){const i=(k0+d)%n;if(!d1(j.m.turns[i])){j.side=1;return i}}return -1}
+// the opponent's side of a match, seen from their chair: the same states with the sides swapped, what they had seen of your cards,
+// and a guess at your unseen cards from a typical deck at that level. You are imagined as a good player (difficulty 2).
+function axCtxOpp(m,c){const sw=t=>({...t,pko:t.op,op:t.pko,rr:t.orr,rrK:t.orK||[],orr:t.rr,orK:t.rrK||[]});
+  const mm={...m,won:!m.won,turns:m.turns.map(sw)},S=c.S.map(mirrorB);S.pre=c.pre.map(mirrorB);
+  const opp=[],acc=new Set();for(let i=0;i<S.length;i++){opp.push(new Set(acc));for(const k of m.turns[i].pko)acc.add(c.S[i].p[0].hand[k].uid)}
+  const L=[],prev=AXR;AXR=rngOf(c.seed^0x5bd1e995);for(const _ of axImag(m,L));AXR=prev;const aiIds=L.map(x=>x.id);
+  const you=typicalDeck(m.mast?8:(m.hold??5),(c.seed^0x3c6ef372)%2147483647).map(x=>({id:x.id,f:0,w:0}));
+  const tune=b=>{b.imag=aiIds;return b};
+  return {m:mm,c:{S,pre:S.pre,opp,seed:(c.seed^0x6a09e667)>>>0,imag:you,pim:aiIds,od:2,ol:undefined,tune,ep:0,bud:c.bud}}}
 function axTick(){AX.timer=0;if(B){AX.timer=setTimeout(axTick,1500);return}
   const t0=performance.now();Math.random=axRandom;let more=true;
   try{while(performance.now()-t0<10){
       if(AX.job&&!axAll().includes(AX.job.m))AX.job=null;
       // a request for the other kind of review on the match you're viewing takes over
       if(AX.job&&AX.want&&AX.want.m===AX.job.m&&(AX.want.kind==='e')!==(AX.job.kind==='e')&&(AX.want.kind==='e'?enLeft(AX.want.m):axLeft(AX.want.m)))AX.job=null;   // results are seeded, so a turn dropped here comes out the same when redone
-      if(!AX.job){const nx=axNextJob();if(!nx){more=false;break}const c=axCtx(nx.m);if(!c){nx.m.turns.forEach(x=>{if(nx.kind==='e')x.ey={v:ENV,na:1};else x.ex={v:AXV,na:1}});break}
+      if(!AX.job){const nx=axNextJob();if(!nx){more=false;break}const c=axCtx(nx.m);if(!c){nx.m.turns.forEach(x=>{if(nx.kind==='e'){x.ey={v:ENV,na:1};x.oey={v:ENV,na:1}}else{x.ex={v:AXV,na:1};x.oex={v:AXV,na:1}}});break}
         if(nx.kind==='e')c.bud=ENB;AX.job={m:nx.m,c,i:-1,gen:null,kind:nx.kind}}
-      const j=AX.job;if(!j.gen){j.i=axPickTurn(j);if(j.i<0){AX.job=null;continue}j.gen=axTurn(j.m,j.i,j.c)}
-      const r=j.gen.next();if(r.done){const T=j.m.turns[j.i];if(j.kind==='e'){T.ey={...r.value.ex,v:ENV};T.wy=r.value.wx}else{Object.assign(T,r.value);
-          for(const o of axAll())if(o!==j.m&&o.id===j.m.id&&o.turns[j.i]&&!axDone(o.turns[j.i]))Object.assign(o.turns[j.i],JSON.parse(JSON.stringify(r.value)))}   // the same match kept in more than one list (recent, saved, Deep review) shares each finished Expert turn, so it is never worked out twice
+      const j=AX.job;if(!j.gen){j.i=axPickTurn(j);if(j.i<0){AX.job=null;continue}if(j.side&&!j.o){j.o=axCtxOpp(j.m,j.c)}j.gen=j.side?axTurn(j.o.m,j.i,j.o.c):axTurn(j.m,j.i,j.c)}
+      const r=j.gen.next();if(r.done){const T=j.m.turns[j.i];
+        if(j.side){if(j.kind==='e')T.oey={...r.value.ex,v:ENV};else{T.oex={...r.value.ex,v:AXV};for(const o of axAll())if(o!==j.m&&o.id===j.m.id&&o.turns[j.i]&&!xDone1(o.turns[j.i]))o.turns[j.i].oex=JSON.parse(JSON.stringify(T.oex))}}
+        else if(j.kind==='e'){T.ey={...r.value.ex,v:ENV};T.wy=r.value.wx}else{Object.assign(T,r.value);
+          for(const o of axAll())if(o!==j.m&&o.id===j.m.id&&o.turns[j.i]&&!xDone0(o.turns[j.i]))Object.assign(o.turns[j.i],JSON.parse(JSON.stringify(r.value)))}   // the same match kept in more than one list (recent, saved, Deep review) shares each finished Expert turn, so it is never worked out twice
           j.gen=null;save('hist',HIST);
         const m=j.m,i=j.i;if(!(j.kind==='e'?enLeft(m):axLeft(m)))AX.job=null;for(const hk of AX.hooks)try{hk(m,i)}catch(e){console.warn(e)}}}}
   catch(e){console.warn(e);if(AX.job){const x=AX.job.m.turns[AX.job.i];if(x){if(AX.job.kind==='e')x.ey={v:ENV,na:1};else x.ex={v:AXV,na:1}}AX.job.gen=null}}
@@ -1697,15 +1771,21 @@ const vsName=m=>m.mast?`Mastery level ${m.mast}${m.mrep?` (replay${m.mp?`, prest
 function fileMatch(won){if(!B||!B.rec||!B.rec.length)return;const all=s=>[...B.p[s].hand,...B.p[s].deck,...B.p[s].played],ppe=s=>all(s).reduce((a,i)=>a+powOf(i,null),0)/Math.max(1,all(s).reduce((a,i)=>a+Math.max(1,C(i).cost),0));
   const top=s=>{const c={};for(const i of all(s))c[C(i).album]=(c[C(i).album]||0)+1;return Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]};
   const m={id:Date.now(),t:Date.now(),won,hold:B.hold,mast:B.mast?B.mast.lvl:undefined,mp:B.mast?B.mast.prest:undefined,mrep:B.mast&&B.mast.rep?1:undefined,sty:B.sty&&B.sty[1]||undefined,opp:B.aiDeckName||'',deck:(decks[curDeck]||{}).name||'',rounds:B.wins.slice(),turns:B.rec,init:B.init,gv:GAME_V,dk:[ppe(0),ppe(1)],fam:[top(0),top(1)],decks:[0,1].map(s=>all(s).map(i=>({id:i.id,f:i.f,w:i.w})))};
-  HIST.recent.unshift(m);HIST.recent=HIST.recent.slice(0,10);save('hist',HIST);axKick()}
-const accOf=(m,mode=RMODE)=>{const t=m.turns.map(x=>RV(x,mode)).filter(Boolean),sc=mode==='x'||mode==='e'?12:70;return t.length?Math.round(t.reduce((a,x)=>a+100*Math.exp(-x.gap/sc),0)/t.length):null};
-const modeBar=(id)=>`<div class="rmodes" role="group" aria-label="Advice level" id="${id}">${RMODES.map(([k,n])=>`<button data-rm="${k}" aria-pressed="${RMODE===k}">${n}</button>`).join('')}</div>`;
-const modeNote={b:'Beginner: judged on winning this turn and this round. Simple tips.',a:'Advanced: judged on this turn plus what it leaves you for the next one (Energy and cards).',h:'High level: the rest of the round played out, plus what you carry into the next round. Sometimes giving up a round is the right plan.',x:'Expert: every promising play is played out to the end of the match many times, in worlds built only from what you could know. Grades come from how much a play changes your chance to win the match. It works in the background, a turn at a time, on your 3 newest matches (older ones when you open them).',e:'Engine: the Expert\'s method with a far bigger budget: more imagined games, more moves kept in the race, and longer checks before it calls a grade. Steadier verdicts, but slow, so it only runs on matches you send to Deep review.'};
+  HIST.recent.unshift(m);HIST.recent=HIST.recent.slice(0,10);save('hist',HIST);axKick();if(window.ONLINE)ONLINE.match(m)}
+const accOfO=(m,mode=RMODE)=>{const t=m.turns.map(x=>RVo(x,mode)).filter(Boolean);return t.length?Math.round(t.reduce((a,x)=>a+100*Math.exp(-x.gap/12),0)/t.length):null};
+const accOf=(m,mode=RMODE)=>{const t=m.turns.map(x=>RV(x,mode)).filter(Boolean),sc=12;return t.length?Math.round(t.reduce((a,x)=>a+100*Math.exp(-x.gap/sc),0)/t.length):null};
+const modeBar=(id,m)=>m&&m.deep?`<span class="engtag" id="${id}">Engine review</span>`:`<div class="rmodes" role="group" aria-label="Advice level" id="${id}">${RMODES.map(([k,n])=>`<button data-rm="${k}" aria-pressed="${RMODE===k}">${n}</button>`).join('')}</div>`;
+const modeNote={b:'Beginner: the same verdict as Expert, in simple words: the better play and one reason. Graded gently.',a:'Advanced: the same verdict as Expert, with the main reason and how much it mattered. Graded a bit gently.',h:'High level: the Expert\'s full reasoning plus hindsight, graded a little gently.',x:'Expert: every promising play is played out to the end of the match many times, in worlds built only from what you could know. Grades come from how much a play changes your chance to win the match. It works in the background, a turn at a time, on your 3 newest matches (older ones when you open them).',e:'Engine: the Expert\'s method with a far bigger budget: more imagined games, more moves kept in the race, and longer checks before it calls a grade. Steadier verdicts, but slow, so it only runs on matches you send to Deep review.'};
+// send a match to the Engine: a copy goes into Deep reviews (the oldest makes room when all 5 are used); after() gets the copy
+// a Deep review always shows the Engine, whatever level is picked for your other matches (put back when its window closes)
+let RM_USER=null;function deepMode(m,dl){if(!m.deep||RMODE==='e')return;RM_USER=RMODE;RMODE='e';dl.addEventListener('close',()=>{RMODE=RM_USER;RM_USER=null},{once:true})}
+function sendDeep(m,after){const go=()=>{const c=JSON.parse(JSON.stringify(m));c.deep=true;c.dt=Date.now();HIST.deep.unshift(c);HIST.deep=HIST.deep.slice(0,5);save('hist',HIST);axKick();S_('select');if($('hist').style.display!=='none')renderHist();if(after)after(c)};
+  if(HIST.deep.length>=5)confirmDlg('Deep review slots are full','Sending this match replaces your oldest deep review.','Replace it','Cancel',ok=>{$('dlg').close();if(ok)go()});else go()}
 const gradeChip=g=>`<span class="gch g${g}" title="${GRADES[g].d}">${GRADES[g].n}</span>`;
 // a close call: the Expert's verdict sits near the line with the next grade down, so it shows the kinder one and says so
 const ccTag=x=>x&&x.cc&&x.gh!==undefined?`<small class="cct" title="The Expert is not sure: this turn sits near the line between ${GRADES[x.g].n} and ${GRADES[x.gh].n}.">close call</small>`:'';
 const when=t=>new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
-function matchRow(m,i,saved,deep){const acc=accOf(m),cnt=[0,0,0,0,0];for(const x of m.turns){const v=RV(x,RMODE);if(v)cnt[v.g]++}
+function matchRow(m,i,saved,deep){const md=m.deep?'e':RMODE==='e'?(RM_USER||'x'):RMODE,acc=accOf(m,md),cnt=[0,0,0,0,0];for(const x of m.turns){const v=RV(x,md);if(v)cnt[v.g]++}
   return `<div class="mrow"><div class="mres ${m.won?'w':'l'}">${m.won?'Win':'Loss'}</div><div class="minfo"><b>${saved&&m.name?esc(m.name):`vs ${vsName(m)}`}</b>
     <small>${saved&&m.name?`vs ${vsName(m)} · `:''}${m.rounds[0]}–${m.rounds[1]} in rounds · ${m.turns.length} turns · ${when(m.t)}</small>
     <span class="mgr">${cnt.map((n,g)=>n?`${gradeChip(g)}<em>×${n}</em>`:'').join('')}</span></div>
@@ -1719,7 +1799,7 @@ function renderHist(){const R=HIST.recent,S=HIST.saved;
     ${R.length?R.map((m,i)=>matchRow(m,i,false)).join(''):'<p class="msub">No matches yet. Fight a stronghold and it will show up here.</p>'}</div>
     <div class="box" style="max-width:1100px;margin:14px auto 0"><h2>Saved matches <small style="color:var(--soft);font:400 14px Inter">${S.length}/3</small></h2><p class="msub">Matches you saved stay until you delete them. They keep their reviews.</p>
     ${S.length?S.map((m,i)=>matchRow(m,i,true)).join(''):'<p class="msub">Nothing saved yet. Use Save on one of your last 10 matches.</p>'}</div>
-    <div class="box" style="max-width:1100px;margin:14px auto 0"><h2>Deep reviews <small style="color:var(--soft);font:400 14px Inter">${(HIST.deep||[]).length}/5</small></h2><p class="msub">Matches you sent to the Engine. It works slowly in the background (paused during battles), and they stay here until you delete them. Pick Engine as the advice level to see its review.</p>
+    <div class="box" style="max-width:1100px;margin:14px auto 0"><h2>Deep reviews <small style="color:var(--soft);font:400 14px Inter">${(HIST.deep||[]).length}/5</small></h2><p class="msub">Matches you sent to the Engine. It works slowly in the background (paused during battles), and they stay here until you delete them. Open one to see the Engine's review.</p>
     ${(HIST.deep||[]).length?HIST.deep.map((m,i)=>matchRow(m,i,true,true)).join(''):'<p class="msub">None yet. Use Deep review on a match above.</p>'}</div>`}
 $('hist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.rm){setRMode(b.dataset.rm);renderHist();return}
@@ -1727,8 +1807,7 @@ $('hist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   if(b.dataset.mview){const m=listOf(b.dataset.mview[0])[+b.dataset.mview.slice(1)];if(m)showMatch(m,true);return}
   if(b.dataset.mplay){const m=listOf(b.dataset.mplay[0])[+b.dataset.mplay.slice(1)];if(m)replayMatch(m,true);return}
   if(b.dataset.mdeep){const m=listOf(b.dataset.mdeep[0])[+b.dataset.mdeep.slice(1)];if(!m)return;
-    const go=()=>{const c=JSON.parse(JSON.stringify(m));c.deep=true;c.dt=Date.now();HIST.deep.unshift(c);HIST.deep=HIST.deep.slice(0,5);save('hist',HIST);setRMode('e');axKick();S_('select');renderHist()};
-    if(HIST.deep.length>=5)confirmDlg('Deep review slots are full','Sending this match replaces your oldest deep review.','Replace it','Cancel',ok=>{$('dlg').close();if(ok)go()});else go();return}
+    sendDeep(m);return}
   if(b.dataset.ddel!==undefined){const i=+b.dataset.ddel,m=HIST.deep[i];confirmDlg('Delete this deep review?',`"${m.name||''}" and its Engine review will be gone for good.`,'Delete','Keep it',ok=>{$('dlg').close();if(ok){HIST.deep.splice(i,1);save('hist',HIST);S_('remove');renderHist()}});return}
   if(b.dataset.msave!==undefined){if(HIST.saved.length>=3)return;const m=HIST.recent[+b.dataset.msave];askMatchName(`vs ${vsName(m)}`,name=>{
       const c=JSON.parse(JSON.stringify(m));c.name=name;HIST.saved.push(c);save('hist',HIST);S_('select');renderHist()});return}
@@ -1746,35 +1825,35 @@ function matchDecks(m){const col=(list,title)=>{const g=new Map();for(const x of
 function verdictHTML(m,mode=RMODE){const v=matchVerdict(m,mode);if(!v)return'';return `<div class="mverd"><b>${esc(v.head)}</b><ul>${v.F.map(f=>`<li>${esc(f.t)}</li>`).join('')}</ul>${v.rec.length?`<p><b>${m.won?'Next time':'To improve'}</b></p><ul>${v.rec.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}</div>`}
 // the replay: the match laid out like the battle screen, one turn at a time, with the advice popping up beside your play
 function replayMatch(m,review){let dl=$('rpDlg');if(!dl){dl=document.createElement('dialog');dl.id='rpDlg';dl.className='rp';document.body.appendChild(dl)}
-  let T=m.turns.map(mergeRV);const N=T.length,start=review?-1:0;let k=start,showTips=true;
+  deepMode(m,dl);let T=m.turns.map(mergeRV);const N=T.length,start=review?-1:0;let k=start,showTips=true;
   const wins=[];let w=[0,0];for(const x of T){wins.push(w.slice());if(x.rw!==undefined)w[x.rw]++}
   const card=(x,sz,cls='',tag='')=>`<div class="rpc ${cls}">${face(CAT.get(x.id),{f:x.f,w:x.w,pow:x.p,size:sz,noText:true})}${tag?`<span class="btag">${tag}</span>`:''}</div>`;
   const strip=()=>T.map((x,i)=>`${i&&x.r!==T[i-1].r?'<i class="rpsep"></i>':''}<button class="rpd ${review&&x.g!==undefined?'g'+x.g:''} ${i===k?'on':''}" data-go="${i}" aria-label="Round ${x.r}, turn ${x.t}${review&&x.g!==undefined?', '+GRADES[x.g].n:''}"></button>`).join('');
   const draw=()=>{const B0=$('rpBody');let body;
     if(k<0){const acc=accOf(m),cnt=[0,0,0,0,0];for(const x of T)if(x.g!==undefined)cnt[x.g]++;
       body=`<div class="rpsum"><h3>${m.won?'Victory':'Defeat'} · ${m.rounds[0]}–${m.rounds[1]} in rounds</h3><p class="msub" style="margin:4px 0">${modeNote[RMODE]}</p><p class="msub">Your deck: ${esc(m.deck)} · their deck: ${esc(m.opp)} · ${when(m.t)}</p>
-        <div class="msum"><div class="macc"><b>${acc}%</b><small>accuracy</small></div><div class="mgr">${cnt.map((n,g)=>`<span>${gradeChip(g)}<em>×${n}</em></span>`).join('')}</div></div>${verdictHTML(m)}
+        <div class="msum"><div class="macc">${acc===null?`<b>…</b><small>${m.deep?'Engine still working':'not graded yet'}</small>`:`<b>${acc}%</b><small>your accuracy</small>`}</div><div class="macc oacc">${(o=>o===null?`<b>…</b><small>theirs: being graded</small>`:`<b>${o}%</b><small>their accuracy</small>`)(accOfO(m))}</div><div class="mgr">${cnt.map((n,g)=>`<span>${gradeChip(g)}<em>×${n}</em></span>`).join('')}</div></div>${verdictHTML(m)}
         <p class="msub" style="margin-top:12px">Press Next (or the → key) to step through the match. Grades judge each play by what the opponent was likely to do, since you couldn't see their hand.</p></div>`}
     else{const x=T[k],wn=wins[k],after=[x.sc[0]+x.tp[0],x.sc[1]+x.tp[1]],won=x.tp[0]>x.tp[1],tie=x.tp[0]===x.tp[1];
       const lane=(who,cards,tp,bn)=>`<div class="rplane ${who}"><div class="rplh"><span>${who==='me'?'You played':'Opponent played'}</span><b>${tp} Power</b></div><div class="rpcards">${cards.length?cards.map(c=>card(c,FS()*.82)).join(''):(bn?'':'<span class="msub">Passed</span>')}${bn?`<div class="bchip" style="--w:${FS()*.82}px"><i class="sun"></i><b>+${bn}</b><small>Bonus</small><em>every turn this round</em></div>`:''}</div></div>`;
       const g=review&&x.g!==undefined?x.g:null;
-      const enWait=review&&showTips&&RMODE==='e'&&g===null?(!axCan(m)?`<div class="rppop in" role="note"><p>The Engine needs a match played on v0.18 or later.</p></div>`:m.deep?`<div class="rppop in" role="note"><p>${axRing(m.turns.filter(enDone).length/N)} The Engine is working on this turn. Deep reviews take a while; its advice shows here when ready.</p></div>`:`<div class="rppop in" role="note"><p>The Engine only reviews matches you send to Deep review (use the Deep review button on the match in Matches). Pick Expert to see the automatic review.</p></div>`):'';
+      const enWait=review&&showTips&&RMODE==='e'&&g===null?(!axCan(m)?`<div class="rppop in" role="note"><p>The Engine needs a match played on v0.18 or later.</p></div>`:m.deep?`<div class="rppop in" role="note"><p>${axRing(m.turns.filter(enDone).length/N)} The Engine is working on this turn. Deep reviews take a while; its advice shows here when ready.</p></div>`:`<div class="rppop in" role="note"><p>The Engine only reviews matches you send to Deep review.</p></div>`):'';
       if(enWait&&m.deep&&axCan(m)){AX.want={m,k,kind:'e'};axKick()}
-      const axWait=enWait||(review&&showTips&&RMODE==='x'&&g===null?(axCan(m)?`<div class="rppop in" role="note"><p>${axRing(m.turns.filter(axDone).length/N)} The Expert is working on this turn. Its advice shows here in a few seconds.</p></div>`:`<div class="rppop in" role="note"><p>The Expert needs a match played on v0.18 or later. Pick another advice level for this one.</p></div>`):'');
+      const axWait=enWait||(review&&showTips&&RMODE!=='e'&&g===null?(axCan(m)?`<div class="rppop in" role="note"><p>${axRing(m.turns.filter(axDone).length/N)} The Expert is working on this turn. Its advice shows here in a few seconds.</p></div>`:`<div class="rppop in" role="note"><p>Reviews need a match played on v0.18 or later.</p></div>`):'');
       if(axWait&&!enWait&&axCan(m)){AX.want={m,k,kind:'x'};axKick()}
       const pop=axWait||(g!==null&&showTips?`<div class="rppop g${g}" role="note"><div class="rpph">${gradeChip(g)}${ccTag(x)}<span>${GRADES[g].d}${x.cc&&x.gh!==undefined?` (close to ${GRADES[x.gh].n})`:''}</span></div>
           ${(Array.isArray(x.tip)?x.tip:[x.tip||'']).filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('')}${x.win!==null&&x.win!==undefined?`<p class="msub">Chance your play wins this round: about ${x.win}%</p>`:''}
           ${x.hs?`<p class="mhs"><b>Hindsight</b> ${esc(x.hs)}</p>`:''}</div>`:'');
       body=`<div class="rphud"><span class="arena" style="background:var(--${x.ar})">${x.ar}</span><b>Round ${x.r} · Turn ${x.t}</b><span>Rounds won: you ${wn[0]} – ${wn[1]} opponent</span><span>This round: you ${x.sc[0]} → <b>${after[0]}</b> · opponent ${x.sc[1]} → <b>${after[1]}</b></span></div>
         ${lane('ai',x.o,x.tp[1],x.bn?x.bn[1]:0)}
-        ${review&&showTips&&x.orv?`<div class="rppop opp g${x.orv.g}" role="note"><div class="rpph"><b class="ol">Their play</b>${gradeChip(x.orv.g)}<span>${GRADES[x.orv.g].d}</span></div>${x.orv.tip.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`:''}
+        ${review&&showTips?(x.ov?`<div class="rppop opp g${x.ov.g}" role="note"><div class="rpph"><b class="ol">Their play</b>${gradeChip(x.ov.g)}<span>${GRADES[x.ov.g].d}</span></div>${x.ov.tip.map(t=>`<p>${esc(t)}</p>`).join('')}${x.ov.hs?`<p class="mhs"><b>Hindsight</b> ${esc(x.ov.hs)}</p>`:''}</div>`:`<div class="rppop opp" role="note"><p>${axRing(m.turns.filter(RMODE==='e'?enDone:axDone).length/N)} Their play is being graded. It shows here in a few seconds.</p></div>`):''}
         <div class="rpmid ${leadCls(x)}">${roundLine(x)}</div>
         <div class="rpmine">${lane('me',x.m||x.pk.map(i=>x.h[i]),x.tp[0],x.bn?x.bn[0]:0)}${pop}</div>
         <div class="rphand"><div class="rplh"><span>Your hand this turn${x.rr?' (after a reroll)':''}</span><b>⚡${x.en} to spend</b></div><div class="rpcards">${x.h.map((c,i)=>card(c,FS()*.66,x.pk.includes(i)?'pl':'dim',review&&x.bo&&x.bo.includes(i)?'better':review&&showTips&&x.hbo&&x.hbo.includes(i)&&!x.bo?'hindsight':'')).join('')}</div>
         <p class="msub" style="margin:4px 0 0">Lit cards are the ones you played${review?'. "Better" marks the stronger play.':'.'}</p></div>`}
     B0.innerHTML=body;$('rpStrip').innerHTML=strip();$('rpAx').innerHTML=axGraph(m,k);$('rpStep').textContent=k<0?'Summary':`Round ${T[k].r} · Turn ${T[k].t} (${k+1} of ${N})`;
     $('rpPrev').disabled=k<=start;$('rpFirst').disabled=k<=start;$('rpNext').disabled=k>=N-1;$('rpLast').disabled=k>=N-1;const p=B0.querySelector('.rpmine .rppop');if(p&&!still())p.classList.add('in')};
-  dl.innerHTML=`<div class="rptop"><h2>${m.name?esc(m.name):`${m.won?'Win':'Loss'} vs ${vsName(m)}`}</h2>${review?modeBar('rmR')+`<label class="rptog"><input type="checkbox" id="rpTips" checked> Show advice</label>`:''}<button data-rpdecks="1">Both decks</button><button data-rpclose="1">Close</button></div>
+  dl.innerHTML=`<div class="rptop"><h2>${m.name?esc(m.name):`${m.won?'Win':'Loss'} vs ${vsName(m)}`}</h2>${review?modeBar('rmR',m)+`<label class="rptog"><input type="checkbox" id="rpTips" checked> Show advice</label>`:''}<button data-rpdecks="1">Both decks</button><button data-rpclose="1">Close</button></div>
     <div class="rpstrip" id="rpStrip"></div><div id="rpAx"></div><div class="rpbody" id="rpBody"></div>
     <div class="rpnav"><button id="rpFirst" aria-label="Back to the start">⏮</button><button id="rpPrev">◀ Previous</button><span id="rpStep"></span><button class="go" id="rpNext">Next ▶</button><button id="rpLast" aria-label="Jump to the last turn">⏭</button></div>`;
   const go=n=>{k=Math.max(start,Math.min(N-1,n));S_('select');draw()};
@@ -1789,7 +1868,7 @@ function replayMatch(m,review){let dl=$('rpDlg');if(!dl){dl=document.createEleme
     const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go);if(e.target.closest('[data-rpclose]'))dl.close();if(e.target.closest('[data-rpdecks]'))matchDecks(m)};
   dl.onkeydown=e=>{if(e.key==='ArrowRight'){go(k+1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(k-1);e.preventDefault()}else if(e.key==='Home')go(start);else if(e.key==='End')go(N-1)};
   draw();dl.showModal();S_('open')}
-function showMatch(m0,review){$('dlgB').onclick=null;const m={...m0,turns:m0.turns.map(mergeRV)};const mini=(x,on,tag)=>`<div class="mc ${on?'on':''} ${tag?'bt':''}">${face(CAT.get(x.id),{f:x.f,w:x.w,pow:x.p,size:64,noText:true})}${tag?`<span class="btag">${tag}</span>`:''}</div>`;
+function showMatch(m0,review){$('dlgB').onclick=null;deepMode(m0,$('dlg'));const m={...m0,turns:m0.turns.map(mergeRV)};const mini=(x,on,tag)=>`<div class="mc ${on?'on':''} ${tag?'bt':''}">${face(CAT.get(x.id),{f:x.f,w:x.w,pow:x.p,size:64,noText:true})}${tag?`<span class="btag">${tag}</span>`:''}</div>`;
   let lastR=0;const turns=m.turns.map((x,k)=>{const head=x.r!==lastR?`<h3 class="mround">Round ${x.r} · <span style="color:var(--${x.ar})">${x.ar} arena</span></h3>`:'';lastR=x.r;
     const won=x.tp[0]>x.tp[1],tie=x.tp[0]===x.tp[1];
     return head+`<div class="mturn ${review&&x.g!==undefined?'g'+x.g:''}"><div class="mth"><b>Turn ${x.t}</b><small>⚡${x.en}${x.rr?' · rerolled':''}</small>${review&&x.g!==undefined?gradeChip(x.g)+ccTag(x):''}</div>
@@ -1797,19 +1876,21 @@ function showMatch(m0,review){$('dlgB').onclick=null;const m={...m0,turns:m0.tur
       <div><small>Opponent played</small><div class="mhand">${x.o.length?x.o.map(c=>mini(c,true)).join(''):'<span class="msub">Passed</span>'}</div></div></div>
       <div class="mtf"><span>You <b>${x.tp[0]}</b> – <b>${x.tp[1]}</b> Opponent${x.bn&&(x.bn[0]||x.bn[1])?` <small>(bonus ${x.bn[0]} / ${x.bn[1]})</small>`:''}</span><span class="${leadCls(x)}">${roundLine(x)}</span></div>
       ${review&&x.tip?`<p class="mtip">${(Array.isArray(x.tip)?x.tip:[x.tip]).map(esc).join(' ')}${x.win!==null&&x.win!==undefined?` <small>(your play's chance to win the round: about ${x.win}%)</small>`:''}</p>`:''}
-      ${review&&x.hs?`<p class="mhs"><b>Hindsight</b> ${esc(x.hs)}</p>`:''}</div>`}).join('');
+      ${review&&x.hs?`<p class="mhs"><b>Hindsight</b> ${esc(x.hs)}</p>`:''}
+      ${review&&x.g===undefined?`<p class="mtip msub">Your play is being graded…</p>`:''}
+      ${review?(x.ov?`<p class="mtip mopp"><b>Their play</b> ${gradeChip(x.ov.g)} ${x.ov.tip.map(esc).join(' ')}</p>${x.ov.hs?`<p class="mhs"><b>Their hindsight</b> ${esc(x.ov.hs)}</p>`:''}`:`<p class="mtip msub mopp"><b>Their play</b> is being graded…</p>`):''}</div>`}).join('');
   const acc=review?accOf(m):null,cnt=[0,0,0,0,0];if(review)for(const x of m.turns)if(x.g!==undefined)cnt[x.g]++;
   $('dlgB').innerHTML=`<h2 style="font-size:20px">${m.name?esc(m.name):`${m.won?'Win':'Loss'} vs ${vsName(m)}`}</h2>
     <p class="msub" style="margin:2px 0 8px">${m.rounds[0]}–${m.rounds[1]} in rounds · your deck: ${esc(m.deck)} · their deck: ${esc(m.opp)} · ${when(m.t)} <button id="ovDecks" style="margin-left:8px;min-height:0;padding:3px 10px;font-size:13px">Both decks</button></p>
     <div id="ovAx">${axGraph(m0)}</div>
-    ${review?`<div class="msum"><div class="macc"><b>${acc}%</b><small>accuracy</small></div><div class="mgr">${cnt.map((n,g)=>`<span>${gradeChip(g)}<em>×${n}</em></span>`).join('')}</div></div>
-    <div style="margin-top:8px">${modeBar('rmO')}<p class="msub" style="margin:4px 0 0">${modeNote[RMODE]}</p></div>
+    ${review?`<div class="msum"><div class="macc">${acc===null?`<b>…</b><small>${m.deep?'Engine still working':'not graded yet'}</small>`:`<b>${acc}%</b><small>your accuracy</small>`}</div><div class="macc oacc">${(o=>o===null?`<b>…</b><small>theirs: being graded</small>`:`<b>${o}%</b><small>their accuracy</small>`)(accOfO(m))}</div><div class="mgr">${cnt.map((n,g)=>`<span>${gradeChip(g)}<em>×${n}</em></span>`).join('')}</div></div>
+    <div style="margin-top:8px">${modeBar('rmO',m0)}<p class="msub" style="margin:4px 0 0">${modeNote[RMODE]}</p></div>
     ${verdictHTML(m)}
-    <p class="msub" style="margin:6px 0 10px">Each turn is graded against every other play you could have made, judged by what the opponent was likely to play, since you can't see their hand. Cards marked "better" were the stronger play. Hindsight notes show what was best knowing what they actually played.</p>`:''}
+    <p class="msub" style="margin:6px 0 10px">Each turn is graded against every other play you could have made, judged by what the opponent was likely to play, since you can't see their hand. Cards marked "better" were the stronger play.${RMODE==='h'||RMODE==='x'||RMODE==='e'?' Hindsight notes show what was best knowing what they actually played.':''}</p>`:''}
     <div class="mlist">${turns}</div><div class="row" style="margin-top:10px"><button data-close="1">Close</button></div>`;
   if(!$('dlg').open)$('dlg').showModal();$('dlg').classList.add('wide');$('ovDecks').onclick=()=>matchDecks(m);
   if(RMODE==='e'?enLeft(m0):axLeft(m0)){if(!AX.want||AX.want.m!==m0)AX.want={m:m0,k:0,kind:RMODE==='e'?'e':'x'};axKick()}
-  AX.ov&&AX.hooks.delete(AX.ov);AX.ov=(mm,i)=>{if(mm!==m0||!$('dlg').open||!$('ovAx'))return;if(RMODE==='x'||RMODE==='e'){const l=$('dlgB').querySelector('.mlist'),st=l?l.scrollTop:0;showMatch(m0,review);const l2=$('dlgB').querySelector('.mlist');if(l2)l2.scrollTop=st}else $('ovAx').innerHTML=axGraph(m0)};AX.hooks.add(AX.ov);
+  AX.ov&&AX.hooks.delete(AX.ov);AX.ov=(mm,i)=>{if(mm!==m0||!$('dlg').open||!$('ovAx'))return;{const l=$('dlgB').querySelector('.mlist'),st=l?l.scrollTop:0;showMatch(m0,review);const l2=$('dlgB').querySelector('.mlist');if(l2)l2.scrollTop=st}};AX.hooks.add(AX.ov);
   $('dlgB').onchange=e=>{if(e.target.dataset&&e.target.dataset.axhs){setAXHS(e.target.checked);$('ovAx').innerHTML=axGraph(m0)}};for(const b of $('dlgB').querySelectorAll('[data-rm]'))b.onclick=()=>{setRMode(b.dataset.rm);const st=$('dlgB').querySelector('.mlist')?.scrollTop||0;$('dlg').close();showMatch(m0,review);const l=$('dlgB').querySelector('.mlist');if(l)l.scrollTop=st;if($('hist').style.display!=='none')renderHist()};if(!AX.ovClose){AX.ovClose=1;$('dlg').addEventListener('close',()=>{$('dlg').classList.remove('wide');AX.ovClose=0;if(AX.ov){AX.hooks.delete(AX.ov);AX.ov=null}},{once:true})}S_('open')}
 
 // ================= views =================
@@ -2373,7 +2454,7 @@ function startFly(){const cv=$('stfly');if(!cv)return;const g=cv.getContext('2d'
   frame()}
 function showStart(){setTimeout(startFly,50);$('start').style.display='grid';document.body.classList.add('atstart');refreshMenu();try{MUSIC.setScene('menu:play')}catch(_){}
   let w=null;try{w=sessionStorage.getItem('clash_wiped');sessionStorage.removeItem('clash_wiped')}catch(_){}
-  if(w)setTimeout(()=>{$('dlgB').innerHTML=`<h2 style="font-size:20px">A fresh start</h2><p style="margin:6px 0">Version ${GAME_V} reworks the whole game: the cards, rarities, starting decks, strongholds and shop. Saves from earlier versions can't carry over, so everyone starts fresh. Your settings were kept.</p><div class="row"><button class="go" data-close="1">Start playing</button></div>`;
+  if(w)setTimeout(()=>{$('dlgB').innerHTML=`<h2 style="font-size:20px">A fresh start</h2><p style="margin:6px 0">Version ${SAVE_EPOCH} reworks the whole game: the cards, rarities, starting decks, strongholds and shop. Saves from earlier versions can't carry over, so everyone starts fresh. Your settings were kept.</p><div class="row"><button class="go" data-close="1">Start playing</button></div>`;
     $('dlgB').onclick=e=>{if(e.target.closest('[data-close]'))$('dlg').close()};$('dlg').showModal()},400)}
 function leaveStart(){$('start').style.display='none';document.body.classList.remove('atstart')}
 function anySlot(){return [1,2,3].some(n=>slotGet(n))}
@@ -2424,7 +2505,7 @@ $('stPlay').onclick=()=>{const a=+localStorage.getItem('clash_active')||0;if(!(a
   leaveStart();if(resumeBattle())return;if(!PROF.starter){if(load('introDone',false))starterDlg();else showIntro()}else if(!load('tut',false)){alertPop('Picking up your tutorial',1600);setTimeout(()=>startTut(deckList(decks[0])),600)}else setView('play')};
 $('stLib').onclick=()=>{$('libview').style.display='block';renderLibrary($('libbody'));S_('open')};
 $('libBack').onclick=()=>{$('libview').style.display='none';S_('close')};
-$('stSet').onclick=()=>$('setBtn').click();$('stUpd').onclick=()=>updatesDlg();$('stVer').textContent='Version '+GAME_V;refreshUpd();
+$('stSet').onclick=()=>$('setBtn').click();$('stCode').onclick=()=>{if(window.ONLINE)ONLINE.useDlg();else alertPop('Online saves aren\u2019t available here.')};$('stUpd').onclick=()=>updatesDlg();$('stVer').textContent='Version '+GAME_V;refreshUpd();
 $('tutSkip').onclick=()=>confirmDlg('Skip the tutorial?','You can play it again any time from the Battle screen.','Skip','Keep playing',ok=>{if(!ok||!TUT)return;busy=false;B=null;lastTurn=null;tutFinish.skipped=true;tutFinish()});
 
 // ---- the explanation before your first game: a few short slides ----
@@ -2501,7 +2582,7 @@ function renderLobby(){
   const D=decks[curDeck],mm=D&&D.cards.length===18?matchups(deckList(D)):null;if(!mm&&MM)MM=null;   // no full deck: stop estimating for the old one
 
   // how hard each stronghold looks against the deck you have picked: 1 (easy) to 5 (very hard)
-  const pips=i=>mm?`<em class="dpip ${mm.n[i]<MM_MIN?'est':''}" data-pip="${i}" title="How hard this stronghold is for your deck: 1 = easy, 3 = an even fight, 5 = very hard. Your play decides the rest.">${pipHTML(mmDisp(mm)[i])}</em><small class="dmlab">Difficulty for your deck${mm.n[i]<MM_MIN?' (estimating…)':''}</small>`:'';
+  const pips=i=>{if(!mm)return '';const c=pipCell(mm,i,mmDisp(mm)[i]);return `<em class="${c.cls}" data-pip="${i}" title="${c.title}">${c.html}</em><small class="dmlab">${c.lab}</small>`};
   $('lobby').innerHTML=`<div class="box lme"><div class="lsec"><h2>Your deck</h2><select id="mydeck" style="width:100%">${decks.map((d,i)=>`<option value="${i}" ${i===curDeck?'selected':''}>${esc(d.name)} (${d.cards.length}/18)</option>`).join('')}</select>
      <button id="ledit" style="width:100%;margin-top:6px">Edit decks</button>
      </div><div class="lsec"><h2 style="margin-top:16px">Rank</h2><p style="font:700 30px Inter;margin:0">${PROF.rank} <span style="font:400 16px Silkscreen;color:${TCOL[t]}">${TIERS[t]}</span></p>
@@ -2526,13 +2607,18 @@ let MM=null,TYPR=null;
 // fitted Dec 28 on 108 deck-and-rank pairs of 60 battles each (held-out miss 11 -> 7 points)
 const MMOFF=[1.564, 0.179, -0.18, 0.276, -0.273, -0.698, -0.288, -0.362, -0.254];
 function matchups(list){const key=list.map(x=>x.id+'.'+(x.f||0)+'.'+(x.w||0)).sort().join(',');if(MM&&MM.key===key){if(!MM.job&&MM.q.length)mmRun(MM);return MM}
+  // the starting decks' results were worked out ahead of time, so a new player's squares show straight away
+  const pre=STARTMM.v===GAME_V&&STARTMM.d[key];if(pre){MM={key,list,prior:pre.slice(),p:pre.slice(),w:pre.map(x=>x*MM_G),n:pre.map(()=>MM_G),job:null,q:[],dk:{},pre:1};return MM}
   // a normal deck at each rank, as the game's strength estimate sees it (strongholds are tuned to an even fight with these)
   if(!TYPR)TYPR=TIERS.map((_,t)=>{let s=0;for(let k=0;k<6;k++)s+=deckRating(typicalDeck(t,k*7919+t));return s/6});
   const mine=deckRating(list),prior=TYPR.map((r,t)=>1/(1+Math.exp(-(0.272*(mine-r)+MMOFF[t]))));
-  MM={key,list,prior,p:prior.slice(),w:TIERS.map(()=>0),n:TIERS.map(()=>0),job:null};mmRun(MM);return MM}
+  MM={key,list,prior,p:prior.slice(),w:TIERS.map(()=>0),n:TIERS.map(()=>0),job:null};mmRun(MM);if(window.ONLINE)ONLINE.deckLookup(MM);return MM}   // another player's finished results for this exact deck can fill the squares in at once
 // 40 test battles per stronghold, each against a different deck it could build (its decks vary a lot, so many decks matter more
 // than many games per deck), a turn at a time between frames so the screen never freezes; the deck-strength estimate counts as 2 battles' worth
-const MM_G=60,MM_PW=2,MM_MIN=12;
+const MM_G=60,MM_PW=2;
+// filled in by the starter-deck tool (draft-tools/startmm.py): each starting deck's win chance at every stronghold, from 300 test battles each.
+// It only applies for the version it was made for, so after a rule change it switches itself off until it is re-made.
+const STARTMM={v:'0.24',d:{"a:12.5:0.0.0,a:13:0.0.0,a:3.5:0.0.0,a:30:0.0.0,a:36.5:0.0.0,a:4.5:0.0.0,a:42.5:0.0.0,a:48:0.0.0,a:50:0.0.0,a:52.5:0.0.0,a:55:0.0.0,a:67.5:0.0.0,a:72:0.0.0,a:79:0.0.0,a:80:0.0.0,a:82.5:0.0.0,a:87:0.0.0,a:9:0.0.0":[0.9,0.58,0.45,0.33,0.283,0.207,0.097,0.083,0.067],"a:10.5:0.0.0,a:14:0.0.0,a:24.5:0.0.0,a:39.5:0.0.0,a:3:0.0.0,a:41.5:0.0.0,a:42:0.0.0,a:43:0.0.0,a:54:0.0.0,a:60:0.0.0,a:61:0.0.0,a:62.5:0.0.0,a:63.5:0.0.0,a:63:0.0.0,a:66.5:0.0.0,a:66:0.0.0,a:77.5:0.0.0,a:8:0.0.0":[0.867,0.6,0.47,0.367,0.31,0.26,0.107,0.247,0.15],"a:11.5:1.0.0,a:14.5:1.0.0,a:19:1.0.0,a:21.5:1.0.0,a:25.5:1.0.0,a:38.5:1.0.0,a:4.5:1.0.0,a:46:1.0.0,a:52.5:1.0.0,a:54:1.0.0,a:56:1.0.0,a:58.5:1.0.0,a:59.5:1.0.0,a:61:1.0.0,a:64:1.0.0,a:76.5:1.0.0,a:80:1.0.0,p:43:1.0.0":[0.837,0.593,0.487,0.44,0.367,0.327,0.157,0.24,0.127],"a:-1:2.0.0,a:18.5:2.0.0,a:24.5:2.0.0,a:25:2.0.0,a:30:2.0.0,a:3:2.0.0,a:46.5:2.0.0,a:48:2.0.0,a:67.5:2.0.0,a:69:2.0.0,a:71:2.0.0,a:81:2.0.0,a:82:2.0.0,a:83:2.0.0,a:84:2.0.0,a:85:2.0.0,a:87:2.0.0,a:90.5:2.0.0":[0.867,0.56,0.46,0.35,0.273,0.233,0.087,0.127,0.053],"a:26:2.0.0,a:30.5:2.0.0,a:34:2.0.0,a:36.5:2.0.0,a:40:2.0.0,a:44.5:2.0.0,a:44:2.0.0,a:47:2.0.0,a:50.5:2.0.0,a:52:2.0.0,a:62.5:2.0.0,a:63:2.0.0,a:66:2.0.0,a:71:2.0.0,a:72:2.0.0,a:87:2.0.0,a:91:2.0.0,a:92:2.0.0":[0.89,0.553,0.403,0.31,0.263,0.193,0.063,0.113,0.073],"a:-1:3.0.0,a:1.5:3.0.0,a:10:3.0.0,a:14:3.0.0,a:24.5:3.0.0,a:36.5:3.0.0,a:42:3.0.0,a:48.5:3.0.0,a:52.5:3.0.0,a:57:3.0.0,a:58:3.0.0,a:61:3.0.0,a:72:3.0.0,a:74.5:3.0.0,a:80:3.0.0,a:81:3.0.0,a:83:3.0.0,a:8:3.0.0":[0.867,0.58,0.403,0.317,0.287,0.213,0.077,0.133,0.08],"a:12:1.0.0,a:13:0.0.0,a:13:1.0.0,a:15:1.0.0,a:22:1.0.0,a:35:1.0.0,a:42.5:0.0.0,a:5.5:1.0.0,a:50.5:1.0.0,a:50:1.0.0,a:52.5:0.0.0,a:63:1.0.0,a:72:0.0.0,a:80:0.0.0,a:89.5:1.0.0,p:13:0.0.0,p:50:1.0.0,p:9:1.0.0":[0.887,0.667,0.543,0.443,0.39,0.343,0.14,0.147,0.067],"a:28:3.0.0,a:32.5:0.0.0,a:36.5:3.0.0,a:3:0.0.0,a:41:0.0.0,a:48.5:3.0.0,a:4:0.0.0,a:5:3.0.0,a:67:0.0.0,a:68:0.0.0,a:69:0.0.0,a:70.5:3.0.0,a:71.5:0.0.0,a:71:3.0.0,a:78:3.0.0,a:82.5:3.0.0,a:82:0.0.0,a:84:3.0.0":[0.893,0.65,0.53,0.397,0.337,0.293,0.113,0.187,0.157],"a:10.5:0.0.0,a:11.5:0.0.0,a:17.5:0.0.0,a:17:0.0.0,a:38.5:0.0.0,a:4.5:2.0.0,a:46.5:2.0.0,a:46:2.0.0,a:5.5:2.0.0,a:54.5:0.0.0,a:62:0.0.0,a:67.5:0.0.0,a:71:0.0.0,a:71:2.0.0,a:76.5:0.0.0,a:77:0.0.0,a:79:0.0.0,a:84:2.0.0":[0.893,0.683,0.583,0.463,0.36,0.333,0.14,0.167,0.06],"a:11.5:1.0.0,a:17:1.0.0,a:19:1.0.0,a:36.5:2.0.0,a:4.5:2.0.0,a:44:2.0.0,a:45:2.0.0,a:46.5:2.0.0,a:46:2.0.0,a:5.5:2.0.0,a:56:1.0.0,a:64.5:2.0.0,a:64:1.0.0,a:71:2.0.0,a:76:1.0.0,a:84:2.0.0,a:87:2.0.0,a:89.5:2.0.0":[0.843,0.587,0.517,0.413,0.41,0.27,0.19,0.137,0.09],"a:18:2.0.0,a:27.5:1.0.0,a:31:1.0.0,a:32:1.0.0,a:33.5:2.0.0,a:39.5:1.0.0,a:40:2.0.0,a:44.5:2.0.0,a:52:2.0.0,a:62.5:2.0.0,a:63:1.0.0,a:63:2.0.0,a:72:2.0.0,a:8.5:2.0.0,a:80:2.0.0,a:89.5:1.0.0,a:91:2.0.0,a:92:2.0.0":[0.903,0.7,0.59,0.42,0.38,0.32,0.113,0.18,0.127],"a:10:3.0.0,a:12.5:3.0.0,a:13.5:2.0.0,a:22.5:3.0.0,a:26:2.0.0,a:46:2.0.0,a:52.5:3.0.0,a:55:3.0.0,a:56:3.0.0,a:57:3.0.0,a:58.5:2.0.0,a:66:2.0.0,a:6:3.0.0,a:72.5:3.0.0,a:80.5:3.0.0,a:81:3.0.0,a:83:3.0.0,p:63:2.0.0":[0.907,0.603,0.427,0.3,0.247,0.21,0.077,0.187,0.107],"a:67.5:0.0.0,a:67.5:2.0.0,a:67.5:3.0.0,a:67:2.0.0,a:68.5:2.0.0,a:68:2.0.0,a:68:3.0.0,a:69.5:0.0.0,a:69.5:2.0.0,a:69:3.0.0,a:70.5:2.0.0,a:70.5:3.0.0,a:70:3.0.0,a:71:0.0.0,a:71:2.0.0,a:71:3.0.0,a:72.5:2.0.0,a:72:3.0.0":[0.907,0.653,0.473,0.347,0.28,0.24,0.093,0.167,0.08],"a:31:0.0.0,a:32.5:0.0.0,a:32.5:3.0.0,a:32:3.0.0,a:35:3.0.0,a:3:0.0.0,a:4:0.0.0,a:64:3.0.0,a:68.5:3.0.0,a:69:3.0.0,a:71.5:3.0.0,a:77.5:3.0.0,a:78:3.0.0,a:82:0.0.0,a:83.5:0.0.0,a:90:3.0.0,p:31:3.0.0,p:32:3.0.0":[0.933,0.717,0.54,0.44,0.36,0.287,0.13,0.177,0.12],"a:35.5:1.0.0,a:35:3.0.0,a:36.5:3.0.0,a:37.5:3.0.0,a:37:3.0.0,a:38.5:3.0.0,a:39.5:1.0.0,a:39:1.0.0,a:40.5:1.0.0,a:43.5:1.0.0,a:45:2.0.0,a:47.5:3.0.0,a:48.5:3.0.0,a:49.5:3.0.0,a:49:0.0.0,a:49:3.0.0,p:37:3.0.0,p:43:3.0.0":[0.903,0.56,0.507,0.43,0.37,0.317,0.1,0.17,0.08],"a:11:0.0.0,a:15.5:0.0.0,a:17.5:3.0.0,a:26:1.0.0,a:26:2.0.0,a:34.5:0.0.0,a:46:2.0.0,a:48.5:3.0.0,a:5.5:0.0.0,a:5.5:1.0.0,a:5.5:3.0.0,a:54.5:3.0.0,a:5:0.0.0,a:5:1.0.0,a:5:3.0.0,a:66:1.0.0,a:83:2.0.0,p:59:1.0.0":[0.88,0.603,0.593,0.47,0.393,0.327,0.15,0.193,0.093],"a:-1:0.0.0,a:10.5:0.0.0,a:15.5:0.0.0,a:16:0.0.0,a:17.5:0.0.0,a:17:0.0.0,a:25.5:0.0.0,a:3.5:0.0.0,a:31.5:0.0.0,a:36.5:0.0.0,a:3:0.0.0,a:54.5:0.0.0,a:65.5:0.0.0,a:77:0.0.0,a:79.5:0.0.0,a:82.5:0.0.0,a:82:0.0.0,a:87:0.0.0":[0.877,0.567,0.487,0.367,0.28,0.263,0.107,0.12,0.053],"a:12:1.0.0,a:13.5:1.0.0,a:13:1.0.0,a:15:1.0.0,a:19:1.0.0,a:22.5:1.0.0,a:22:1.0.0,a:35:1.0.0,a:37.5:1.0.0,a:41:1.0.0,a:5.5:1.0.0,a:50.5:1.0.0,a:68:1.0.0,a:69:1.0.0,a:72.5:1.0.0,a:9.5:1.0.0,p:24:1.0.0,p:50:1.0.0":[0.8,0.54,0.477,0.457,0.363,0.32,0.19,0.087,0.05],"a:10:1.0.0,a:19:1.0.0,a:25.5:1.0.0,a:26.5:1.0.0,a:31.5:1.0.0,a:31:1.0.0,a:35.5:1.0.0,a:39.5:1.0.0,a:40.5:1.0.0,a:51.5:1.0.0,a:53.5:1.0.0,a:59:1.0.0,a:5:1.0.0,a:60:1.0.0,a:61.5:1.0.0,a:69.5:1.0.0,a:77.5:1.0.0,a:83:1.0.0":[0.853,0.56,0.527,0.453,0.38,0.347,0.153,0.213,0.157],"a:24.5:2.0.0,a:30:2.0.0,a:31:2.0.0,a:32:2.0.0,a:36.5:2.0.0,a:4.5:2.0.0,a:44:2.0.0,a:45:2.0.0,a:46.5:2.0.0,a:48:2.0.0,a:5.5:2.0.0,a:61.5:2.0.0,a:64.5:2.0.0,a:71:2.0.0,a:84:2.0.0,a:85.5:2.0.0,a:87:2.0.0,a:89.5:2.0.0":[0.893,0.54,0.447,0.333,0.267,0.23,0.083,0.083,0.06],"a:0:3.0.0,a:10:3.0.0,a:28:3.0.0,a:36.5:3.0.0,a:37.5:3.0.0,a:48.5:3.0.0,a:51.5:3.0.0,a:5:3.0.0,a:67.5:3.0.0,a:69:3.0.0,a:70.5:3.0.0,a:71.5:3.0.0,a:71:3.0.0,a:78:3.0.0,a:82.5:3.0.0,a:83:3.0.0,a:84:3.0.0,p:4:3.0.0":[0.903,0.573,0.483,0.39,0.287,0.257,0.12,0.133,0.073],"a:10.5:3.0.0,a:11.5:3.0.0,a:16:3.0.0,a:17.5:3.0.0,a:35:3.0.0,a:36.5:3.0.0,a:37:3.0.0,a:47.5:3.0.0,a:48.5:3.0.0,a:54.5:3.0.0,a:67.5:3.0.0,a:69:3.0.0,a:71.5:3.0.0,a:71:3.0.0,a:77:3.0.0,a:78:3.0.0,a:82.5:3.0.0,a:82:3.0.0":[0.893,0.58,0.513,0.357,0.293,0.247,0.12,0.123,0.083],"a:12:0.0.0,a:12:1.0.0,a:13.5:0.0.0,a:13:1.0.0,a:15:1.0.0,a:22.5:0.0.0,a:22:1.0.0,a:31.5:0.0.0,a:32.5:0.0.0,a:35:1.0.0,a:40.5:0.0.0,a:41:1.0.0,a:5.5:1.0.0,a:63:1.0.0,a:69:1.0.0,p:24:1.0.0,p:50:1.0.0,p:9:1.0.0":[0.92,0.687,0.6,0.537,0.523,0.417,0.183,0.237,0.177],"a:-1:3.0.0,a:1.5:3.0.0,a:12.5:0.0.0,a:14:3.0.0,a:15.5:0.0.0,a:24.5:3.0.0,a:3.5:0.0.0,a:36.5:3.0.0,a:36:3.0.0,a:42:3.0.0,a:50:0.0.0,a:61:3.0.0,a:65.5:0.0.0,a:72:3.0.0,a:74.5:3.0.0,a:80:3.0.0,a:82.5:0.0.0,a:8:3.0.0":[0.9,0.66,0.523,0.417,0.343,0.263,0.083,0.153,0.15],"a:10.5:3.0.0,a:10:1.0.0,a:19.5:1.0.0,a:19:1.0.0,a:25:3.0.0,a:34.5:1.0.0,a:47.5:3.0.0,a:5.5:1.0.0,a:50:3.0.0,a:58.5:3.0.0,a:5:1.0.0,a:64.5:3.0.0,a:78:3.0.0,a:83:1.0.0,a:9.5:3.0.0,a:91.5:3.0.0,a:9:3.0.0,p:19:3.0.0":[0.92,0.72,0.603,0.547,0.46,0.403,0.23,0.267,0.13],"a:11.5:1.0.0,a:19:1.0.0,a:22.5:2.0.0,a:38.5:1.0.0,a:43:1.0.0,a:46:1.0.0,a:46:2.0.0,a:52.5:1.0.0,a:52.5:2.0.0,a:59.5:1.0.0,a:59.5:2.0.0,a:63.5:2.0.0,a:64:1.0.0,a:76.5:1.0.0,p:43:1.0.0,p:56:1.0.0,p:58:1.0.0,p:63:2.0.0":[0.863,0.607,0.48,0.4,0.357,0.297,0.133,0.19,0.113],"a:0.5:3.0.0,a:0:3.0.0,a:26:3.0.0,a:28:3.0.0,a:31.5:2.0.0,a:37.5:3.0.0,a:45:3.0.0,a:62.5:3.0.0,a:66:3.0.0,a:70.5:3.0.0,a:71:2.0.0,a:75.5:2.0.0,a:77.5:3.0.0,a:81.5:3.0.0,a:82.5:3.0.0,a:84:2.0.0,p:64:2.0.0,p:79:2.0.0":[0.893,0.64,0.553,0.387,0.317,0.29,0.107,0.12,0.08],"a:11.5:3.0.0,a:16:3.0.0,a:17.5:3.0.0,a:31.5:2.0.0,a:37.5:3.0.0,a:37:3.0.0,a:54.5:3.0.0,a:64:3.0.0,a:67.5:3.0.0,a:71:2.0.0,a:71:3.0.0,a:75:2.0.0,a:77.5:3.0.0,a:77:3.0.0,a:78:3.0.0,a:84:2.0.0,p:64:2.0.0,p:79:2.0.0":[0.943,0.7,0.64,0.473,0.373,0.26,0.16,0.127,0.073],"a:50.5:2.0.0,a:52.5:2.0.0,a:52:2.0.0,a:54:0.0.0,a:56:0.0.0,a:57:0.0.0,a:57:3.0.0,a:58.5:0.0.0,a:58.5:2.0.0,a:58:0.0.0,a:59.5:2.0.0,a:59:0.0.0,a:60:1.0.0,a:61:0.0.0,p:54:0.0.0,p:58:0.0.0,p:59:0.0.0,p:60:0.0.0":[0.933,0.693,0.58,0.433,0.337,0.32,0.143,0.257,0.12],"a:85.5:0.0.0,a:85.5:2.0.0,a:86.5:0.0.0,a:87.5:0.0.0,a:87.5:3.0.0,a:87:0.0.0,a:87:2.0.0,a:87:3.0.0,a:88.5:0.0.0,a:88:0.0.0,a:89.5:0.0.0,a:89.5:1.0.0,a:89.5:2.0.0,a:90.5:0.0.0,a:90:0.0.0,a:91:1.0.0,p:88:1.0.0,p:89:0.0.0":[0.867,0.653,0.68,0.467,0.377,0.317,0.133,0.2,0.1],"a:62.5:3.0.0,a:62:0.0.0,a:62:2.0.0,a:63.5:3.0.0,a:63:0.0.0,a:63:1.0.0,a:64.5:2.0.0,a:64:1.0.0,a:64:3.0.0,a:65:2.0.0,a:66.5:1.0.0,a:66:0.0.0,a:66:3.0.0,a:88.5:2.0.0,a:88:2.0.0,p:62:3.0.0,p:65:0.0.0,p:65:1.0.0":[0.95,0.773,0.637,0.53,0.38,0.343,0.153,0.227,0.153]}};
 // test battles run only while the browser is idle, and pause for a moment whenever you touch, scroll or type,
 // so the screen stays smooth while you use it (moving them off the screen's thread entirely needs the file split planned for later)
 let mmTouch=0;['pointerdown','wheel','keydown','touchstart','scroll'].forEach(t=>addEventListener(t,()=>{mmTouch=performance.now()},{passive:true,capture:true}));
@@ -2540,7 +2626,7 @@ const mmLater=f=>{const go=()=>{if(performance.now()-mmTouch<900){setTimeout(go,
 function mmRun(M){if(!M.q){M.q=[];for(let g=0;g<MM_G;g++)for(let i=0;i<TIERS.length;i++)M.q.push([i,g]);M.dk={}}const queue=M.q,decksOf=M.dk;
   // one turn per step (a whole game at the top strongholds is long enough to stutter the screen)
   const step=()=>{M.job=null;if(MM!==M||B)return;   // pauses during a battle and picks up again in the lobby
-    if(!M.cur){if(!queue.length){mmShow(M);return}const [i,g]=queue.shift();
+    if(!M.cur){if(!queue.length){mmShow(M);if(window.ONLINE)ONLINE.deckDone(M);return}const [i,g]=queue.shift();
       const k=i+"."+g;if(!decksOf[k])decksOf[k]=i<2?aiDeck(i,g*104729+i).cards:genDeck(g*104729+i,i,SHT[i],{addons:R=>holdAddons(i,R)}).cards;
       const tb=newBattle(M.list,decksOf[k],AID[i]);if(i===0)tb.loose=BASIC_LOOSE;if(AID[i]>=3){tb.planK=1;tb.hold=i}M.cur={tb,i,s:0}}
     const {tb,i}=M.cur;let res;tb.diff=2;const p0=aiPick(tb,0);tb.diff=AID[i];const p1=aiPick(tb,1);const r=resolve(tb,[p0,p1]);
@@ -2553,7 +2639,13 @@ function mmRun(M){if(!M.q){M.q=[];for(let g=0;g<MM_G;g++)for(let i=0;i<TIERS.len
 function mmDisp(M){const p=M.p.slice(),w=M.n.map(n=>n+MM_PW),bl=[];for(let i=0;i<p.length;i++){bl.push({v:p[i],w:w[i],n:1});
     while(bl.length>1&&bl[bl.length-2].v<bl[bl.length-1].v){const b=bl.pop(),a=bl.pop();bl.push({v:(a.v*a.w+b.v*b.w)/(a.w+b.w),w:a.w+b.w,n:a.n+b.n})}}
   const out=[];for(const b of bl)for(let k=0;k<b.n;k++)out.push(b.v);return out}
-function mmShow(M){const d=mmDisp(M);for(let i=0;i<d.length;i++){const el=document.querySelector(`[data-pip="${i}"]`);if(!el)continue;el.innerHTML=pipHTML(d[i]);el.classList.toggle('est',M.n[i]<MM_MIN);const lab=el.nextElementSibling;if(lab&&lab.classList.contains('dmlab'))lab.textContent='Difficulty for your deck'+(M.n[i]<MM_MIN?' (estimating…)':'')}}
+// the squares appear once a stronghold has MM_DONE test battles; until then a ring fills with the count
+const MM_DONE=20;
+function pipCell(M,i,p){const n=Math.min(M.n[i],MM_DONE);
+  if(M.n[i]<MM_DONE)return {cls:'dpip mkB',html:`<i style="--f:${(n/MM_DONE).toFixed(3)}"></i><b>${n} of ${MM_DONE}</b>`,lab:'Testing your deck against it',title:`Quiet test battles against this stronghold: ${n} of ${MM_DONE} done. Its difficulty squares appear when they finish.`};
+  return {cls:'dpip',html:pipHTML(p),lab:'Difficulty for your deck',title:'How hard this stronghold is for your deck: 1 = easy, 3 = an even fight, 5 = very hard. Your play decides the rest.'}}
+function mmShow(M){const d=mmDisp(M);for(let i=0;i<d.length;i++){const el=document.querySelector(`[data-pip="${i}"]`);if(!el)continue;const c=pipCell(M,i,d[i]);
+  if(el.className!==c.cls)el.className=c.cls;if(el.innerHTML!==c.html)el.innerHTML=c.html;el.title=c.title;const lab=el.nextElementSibling;if(lab&&lab.classList.contains('dmlab')&&lab.textContent!==c.lab)lab.textContent=c.lab}}
 // a hint for each stronghold: how it builds and plays, never the exact deck
 const HHINT=['A gentle first fight: a simple starter deck, played very loosely.','A one-family deck a step up from the starters, with a few add-ons.',
   'A new deck every fight: mostly Rares and Commons, no Legendaries yet. Usually one family and one plan, now and then more.','A new deck every fight. Its first Legendaries show up here, now and then, and sometimes a second plan or family.',
@@ -3079,7 +3171,7 @@ function settings(){const on=SFX.on,vol=SFX.vol;
     play:row('Battle speed',`<select id="sSpd">${opt('1',ST.speed,'Normal')}${opt('1.6',ST.speed,'Fast')}${opt('2.6',ST.speed,'Very fast')}</select>`)
       +row('Explain card words',`<input type="checkbox" id="sExp" ${ST.explain===false?'':'checked'}>`,'Say what a card\'s words mean when you select it in battle or open it')
       +row('Ask before buying',`<input type="checkbox" id="sBuy" ${ST.buyConfirm===false?'':'checked'}>`,'A check before coins are spent on packs and add-ons'),
-    game:`<div id="sgGame">${row('Updates',`<button id="sUpd">What's new (v${GAME_V})</button>`)}</div>`};
+    game:`<div id="sgGame">${row('Updates',`<button id="sUpd">What's new (v${GAME_V})</button>`)}${window.ONLINE?row('Online save',`<span class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end"><button id="olCodeB">My save code</button><button id="olUseB">Use a save code</button></span>`,`Your game is also saved online. <span id="olStat">${esc(ONLINE.statusText())}</span>`)+row('Share match data',`<input type="checkbox" id="sShare" ${ST.share===false?'':'checked'}>`,'Send anonymous records of your matches (cards played and who won) to help make the opponents smarter'):''}</div>`};
   $('dlgB').innerHTML=`<h2 style="font-size:20px">Settings</h2><div class="stabs" role="tablist">${TABS.map(([k,n])=>`<button role="tab" data-st="${k}" aria-pressed="${k===cur}">${n}</button>`).join('')}</div>
    ${TABS.map(([k])=>`<div class="sgrp" data-sp="${k}" ${k===cur?'':'hidden'}>${P[k]}</div>`).join('')}
    <div class="row" style="margin-top:10px"><button data-close="1">Close</button></div>`;
@@ -3087,7 +3179,7 @@ function settings(){const on=SFX.on,vol=SFX.vol;
   {const G=[...$('dlgB').querySelectorAll('[data-sp]')];requestAnimationFrame(()=>{let m=0;for(const g of G){const h=g.hidden;g.hidden=false;m=Math.max(m,g.offsetHeight);g.hidden=h}for(const g of G)g.style.minHeight=m+'px'})}
   for(const t of $('dlgB').querySelectorAll('[data-st]'))t.onclick=()=>{ST.setTab=t.dataset.st;save('set',ST);for(const x of $('dlgB').querySelectorAll('[data-st]'))x.setAttribute('aria-pressed',x===t);for(const g of $('dlgB').querySelectorAll('[data-sp]'))g.hidden=g.dataset.sp!==t.dataset.st;S_('select')};
   if(!$('dlg').open)$('dlg').showModal();S_('open');
-  $('sUpd').onclick=()=>updatesDlg(true);$('sOn').onchange=e=>SFX.setOn(e.target.checked);$('mOn').onchange=e=>MUSIC.setOn(e.target.checked);$('mVol').oninput=e=>MUSIC.setVol(+e.target.value);$('mSkip').onclick=()=>MUSIC.skip();
+  $('sUpd').onclick=()=>updatesDlg(true);if($('olCodeB')){$('olCodeB').onclick=()=>ONLINE.codeDlg(settings);$('olUseB').onclick=()=>ONLINE.useDlg(settings);$('sShare').onchange=e=>{ST.share=e.target.checked;save('set',ST);S_(e.target.checked?'select':'letGo')}}$('sOn').onchange=e=>SFX.setOn(e.target.checked);$('mOn').onchange=e=>MUSIC.setOn(e.target.checked);$('mVol').oninput=e=>MUSIC.setVol(+e.target.value);$('mSkip').onclick=()=>MUSIC.skip();
   for(const c of $('dlgB').querySelectorAll('[data-g]'))c.onchange=()=>{const l=[...$('dlgB').querySelectorAll('[data-g]:checked')].map(x=>x.dataset.g);if(!l.length){c.checked=true;alertPop('Keep at least one music style on');return}MUSIC.setGenres(l.length===Object.keys(MUSIC.GENRES).length?null:l);$('gCount').textContent=`${l.length} of ${Object.keys(MUSIC.GENRES).length} on ▾`};$('sVol').oninput=e=>SFX.setVol(+e.target.value);
   $('sMot').onchange=e=>{ST.motion=e.target.value;save('set',ST)};$('sCV').onchange=e=>{setCV(e.target.value);S_('select')};$('sBuy').onchange=e=>{ST.buyConfirm=e.target.checked;save('set',ST);S_(e.target.checked?'select':'letGo')};$('sExp').onchange=e=>{ST.explain=e.target.checked;save('set',ST);S_(e.target.checked?'select':'letGo')};$('sTheme').onchange=e=>{applyTheme(e.target.value);S_('select')};$('sNeg').onchange=e=>{setNeg(e.target.checked);S_(e.target.checked?'select':'letGo')};$('sSpd').onchange=e=>{ST.speed=+e.target.value;save('set',ST)};$('sDark').onchange=e=>{ST.dark=e.target.checked;save('set',ST)};
   $('dlgB').onclick=e=>{if(e.target.closest('[data-close]')){$('dlg').close();S_('close')}}}
@@ -3107,9 +3199,12 @@ function boot(){migrateProf();assignRarity();hud();if(PROFNOTE)setTimeout(()=>{t
   if(!anySlot()&&localStorage.getItem('clash_prof')){localStorage.setItem('clash_active',1);slotPut(1,{name:'Save 1',t:Date.now(),data:liveData()})}   // a game from before save slots goes into Save 1
   if(!decks.length)decks=[{name:'My deck',cards:[]}];setView('play');showStart();
   const go=sessionStorage.getItem('clash_go');sessionStorage.removeItem('clash_go');if(go==='new'||go==='continue')setTimeout(()=>{$('stPlay').click();setTimeout(loaderHide,120)},60);else loaderHide()}
-window.__C={get MM(){return MM},mEngP,setBudget(o){Object.assign(AXB,o)},setEps(v){AX_EPS=v},setM(a,b){AX_M1=a;AX_M2=b},evRaw,evFeat,evJudge,genDeck,holdAddons,axTurn,axRandom,axFinish,axSeries,axQ,axVal,axTurnNow,axCtx,axLeft,AX,axKick,canReroll,aiReroll,replayStates,brand,rankMove,battleReward,tierOf,masteryDeck,MPROF,masteryReward,mPlanK,get PNFLOOR(){return PNFLOOR},HFIN,HCOL,get HIST(){return HIST},reroll,mkInst,trig,GENSTAT,aiDeck,setCVW(o){CVW=o},setSHW(o){SHW=o},deckShape,setSWCAP(n){SWCAP=n},cardFeat,deckCounts,HSW,get SHT(){return SHT},genDeck,typicalDeck,deckRating,cardStyles,rngOf,face,buildMix,STARTMIX,get PROF(){return PROF},saveProf,CD,PRE,buildPre,aiDeck,renderBoard:()=>renderBoard(),startTut,get TUT(){return TUT},tutDecks,CAT,get LIST(){return LIST},newBattle,resolve,aiPick,autoDeck,options,get B(){return B},costOf,powOf};
+window.__C={get MM(){return MM},AID,BASIC_LOOSE,hsDraws,accOf,RV,RVo,accOfO,axCtxOppT:(m,c)=>axCtxOpp(m,c),cloneB,axWorld,mirrorB,axImag,mEngP,setBudget(o){Object.assign(AXB,o)},setEps(v){AX_EPS=v},setM(a,b){AX_M1=a;AX_M2=b},evRaw,evFeat,evJudge,genDeck,holdAddons,axTurn,axRandom,axFinish,axSeries,axQ,axVal,axTurnNow,axCtx,axLeft,AX,axKick,canReroll,aiReroll,replayStates,brand,rankMove,battleReward,tierOf,masteryDeck,MPROF,masteryReward,mPlanK,get PNFLOOR(){return PNFLOOR},HFIN,HCOL,get HIST(){return HIST},reroll,mkInst,trig,GENSTAT,aiDeck,setCVW(o){CVW=o},setSHW(o){SHW=o},deckShape,setSWCAP(n){SWCAP=n},cardFeat,deckCounts,HSW,get SHT(){return SHT},genDeck,typicalDeck,deckRating,cardStyles,rngOf,face,buildMix,STARTMIX,get PROF(){return PROF},saveProf,CD,PRE,buildPre,aiDeck,renderBoard:()=>renderBoard(),startTut,get TUT(){return TUT},tutDecks,CAT,get LIST(){return LIST},newBattle,resolve,aiPick,autoDeck,options,get B(){return B},costOf,powOf};
+// what online.js (saves, save codes, deck library) needs from the game
+window.OLHOOK={get GAME_V(){return GAME_V},get B(){return B},get MM(){return MM},MM_G,mmShow,esc,$,get ST(){return ST},save,get TABLOCK(){return TABLOCK},confirmDlg,alertPop,settings};
 }
 </script>
+<script src="online.js?v=0.24"></script>
 <style>
 /* phone held sideways: the battle fills the screen, table on the left, your hand and buttons on the right */
 @media (orientation:landscape) and (max-height:520px){
