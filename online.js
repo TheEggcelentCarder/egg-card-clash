@@ -6,6 +6,9 @@
   const SESS='eggsb',LINK='eggsave';
   const H=window.OLHOOK;if(!H)return;const $=H.$,esc=H.esc;
   const O={status:'connecting',last:0,err:''};window.ONLINE=O;
+  // copies of the game hosted elsewhere (like the one on Claude) can't reach the online saves: say where they do work
+  const MAIN='theeggcelentcarder.github.io/egg-card-clash',AWAY=!/(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname);
+  const awayMsg=`Online saves only work in the main version of the game, at <a href="https://${MAIN}/" target="_blank" rel="noopener">${MAIN}</a>. Here, your progress is saved in this browser.`;
   const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
   const now=()=>Math.floor(Date.now()/1000);
 
@@ -121,7 +124,7 @@
     $('dlgB').innerHTML=L?`<h2 style="font-size:20px">${first?'Your game is saved online':'Your save code'}</h2><p style="margin:6px 0">${first?'Here is your save code. Write it down or take a screenshot: it\u2019s how you get your game back on another device, or if this browser ever clears its data. You can find it again in Settings \u2192 Game.':'This code brings your whole game back on any device, or if this browser ever loses its saves. Keep it somewhere safe, like a note or a photo.'} <b>Don\u2019t share it with anyone:</b> whoever has it can open and play your save.</p>
       <p style="font:400 clamp(13px,4.4vw,20px) Silkscreen;letter-spacing:1px;margin:14px 0;user-select:all;text-align:center;white-space:nowrap" id="olCode">${showCode(L.code)}</p>
       <div class="row"><button class="go" data-copy="1">Copy</button><button data-back="1">${back?'Back':first?'Got it':'Close'}</button></div><p id="olMsg" style="color:var(--soft);margin:6px 0 0"></p>`
-     :`<h2 style="font-size:20px">Your save code</h2><p style="margin:6px 0">${O.status==='offline'?'The game can\u2019t reach its online saves right now, so there is no code yet. Your progress is still saved in this browser.':'Your code appears once you\u2019ve started a game.'}</p><div class="row"><button data-back="1">${back?'Back':'Close'}</button></div>`;
+     :`<h2 style="font-size:20px">Your save code</h2><p style="margin:6px 0">${O.status==='offline'?(AWAY?awayMsg:'The game can\u2019t reach its online saves right now, so there is no code yet. Your progress is still saved in this browser.'):'Your code appears once you\u2019ve started a game.'}</p><div class="row"><button data-back="1">${back?'Back':'Close'}</button></div>`;
     $('dlgB').onclick=e=>{const b=e.target.closest('button');if(!b)return;
       if(b.dataset.copy){navigator.clipboard&&navigator.clipboard.writeText(showCode(L.code)).then(()=>{$('olMsg').textContent='Copied.'},()=>{$('olMsg').textContent='Select the code and copy it yourself.'})}
       if(b.dataset.back){$('dlgB').onclick=null;if(back)back();else $('dlg').close()}};
@@ -139,9 +142,9 @@
         const theirs=(row.data&&row.data.keys)||{};
         const go=()=>{applyKeys(theirs);ls.set(LINK,{id:row.save_id,code,rev:row.rev,sent:fnv(JSON.stringify(keysNow()))});sessionStorage.setItem('clash_pulled','1');location.reload()};
         if(hasProgress())H.confirmDlg('Replace this browser\u2019s save?',`This browser has ${summary(keysNow())}. The code\u2019s save has ${summary(theirs)}. The code\u2019s save will replace it.`,'Replace','Cancel',yes=>{if(yes)go();else O.useDlg(back)});else go()}
-      catch(err){msg.textContent='The online saves can\u2019t be reached right now. Try again in a moment.';b.disabled=false}};
+      catch(err){if(AWAY)msg.innerHTML=awayMsg;else msg.textContent='The online saves can\u2019t be reached right now. Try again in a moment.';b.disabled=false}};
     if(!$('dlg').open)$('dlg').showModal();setTimeout(()=>{const i=$('olIn');if(i)i.focus()},50)};
-  O.statusText=()=>O.status==='on'?(O.last?'On · saved '+new Date(O.last).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'On'):O.status==='conflict'?'Waiting for your choice':O.status==='offline'?'Offline · saving in this browser only':'Connecting…';
+  O.statusText=()=>O.status==='on'?(O.last?'On · saved '+new Date(O.last).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'On'):O.status==='conflict'?'Waiting for your choice':O.status==='offline'?(AWAY?'Only in the main version · saving in this browser':'Offline · saving in this browser only'):'Connecting…';
 
   // ---- shared deck library: finished test battles, trusted once 3 different players agree ----
   O.deckLookup=async M=>{if(!M||M.pre||M.lib)return;try{const rows=await call('GET','/rest/v1/deck_results?deck_key=eq.'+encodeURIComponent(M.key)+'&game_v=eq.'+encodeURIComponent(H.GAME_V)+'&select=p,user_id&limit=25');
